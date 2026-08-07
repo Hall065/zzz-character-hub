@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+:root {
+  --background: #07090d;
+  --foreground: #f4f7fb;
+  --accent: #67e8f9;
+  --muted: #8b9bb0;
+  --surface: #0c1017;
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+  --font-agent: var(--font-agent);
+  --font-cinema: var(--font-cinema);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  min-height: 100%;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 45%, black);
+  color: white;
+}
+
+a {
+  text-decoration: none;
+}
+
+@keyframes mindscape-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mindscape-ring {
+  animation: mindscape-spin 14s linear infinite;
+}
+
+.mindscape-ring-rev {
+  animation: mindscape-spin 22s linear infinite reverse;
+}
+
+.mindscape-ring-fast {
+  animation: mindscape-spin 8s linear infinite;
+}
+
+/* Hatch ticks on mindscape node ring */
+.mindscape-hatch {
+  stroke-dasharray: 2 3;
+}
+
+/* Invisible page gutter — content inset, no visible box */
+.page-gutter {
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.page-shell {
+  width: min(100%, 80rem);
+  margin-inline: auto;
+}
+
+
