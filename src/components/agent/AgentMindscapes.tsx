@@ -1,12 +1,17 @@
 "use client";
 
+import { useGSAP } from "@gsap/react";
 import { AnimatePresence, motion } from "framer-motion";
+import gsap from "gsap";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
+import { useIsMobile, usePrefersReducedMotion } from "@/lib/media";
 import type { Agent } from "@/types/agent";
+
+gsap.registerPlugin(useGSAP);
 
 /** Idle orbit — tighter on X so nodes sit closer horizontally. */
 function orbitPosition(
@@ -32,15 +37,29 @@ function orbitPosition(
 function convexLeftArc(index: number, total: number) {
   const t = total <= 1 ? 0.5 : index / (total - 1);
   const y = 18 + t * 66;
-  // Sit just to the right of the side menu (~22–26rem)
   const x = 30 - Math.sin(t * Math.PI) * 5;
   return { x, y };
 }
 
+/** Mobile selected: vertical stack on the right edge. */
+function mobileRail(index: number, total: number) {
+  const t = total <= 1 ? 0.5 : index / (total - 1);
+  return { x: 88, y: 16 + t * 68 };
+}
+
+/** Mobile idle: arc along the bottom. */
+function mobileArc(index: number, total: number) {
+  const t = total <= 1 ? 0.5 : index / (total - 1);
+  return {
+    x: 12 + t * 76,
+    y: 78 + Math.sin(t * Math.PI) * 6,
+  };
+}
+
 function unlockStage(level: number | null) {
-  if (level == null) return 0; // Default plate
-  if (level <= 3) return 1; // Partial — M1–M3
-  return 2; // Full — M4–M6
+  if (level == null) return 0;
+  if (level <= 3) return 1;
+  return 2;
 }
 
 type NodeButtonProps = {
@@ -56,7 +75,6 @@ type NodeButtonProps = {
   top?: string;
 };
 
-/** HUD node matching the mock: green arcs + hatch ticks + italic numeral. */
 function MindscapeNode({
   level,
   title,
@@ -76,13 +94,18 @@ function MindscapeNode({
       aria-pressed={selected}
       aria-label={`Mindscape ${level}: ${title}`}
       initial={false}
-      animate={{ left, top, scale: 1, opacity: 1 }}
+      animate={{
+        left,
+        top,
+        scale: selected ? 1.12 : 1,
+        opacity: 1,
+      }}
       transition={
         orbiting
           ? { duration: 0 }
           : { type: "spring", stiffness: 240, damping: 22, mass: 0.85 }
       }
-      whileHover={{ scale: 1.08 }}
+      whileHover={{ scale: selected ? 1.14 : 1.08 }}
       whileTap={{ scale: 0.96 }}
       className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 group flex h-[5.25rem] w-[5.25rem] items-center justify-center md:h-[6.5rem] md:w-[6.5rem]"
     >
@@ -105,7 +128,6 @@ function MindscapeNode({
           stroke="rgba(255,255,255,0.12)"
           strokeWidth="1.5"
         />
-        {/* neon green arcs — top-left + bottom-right */}
         <circle
           cx="50"
           cy="50"
@@ -138,7 +160,6 @@ function MindscapeNode({
               : `drop-shadow(0 0 3px ${primary})`,
           }}
         />
-        {/* white hatch ticks */}
         <circle
           cx="50"
           cy="50"
@@ -182,14 +203,20 @@ function MindscapeNode({
 }
 
 export function AgentMindscapes({ agent }: { agent: Agent }) {
-  const mindscapes = agent.mindscapes ?? [];
+  const mindscapes = useMemo(() => agent.mindscapes ?? [], [agent.mindscapes]);
   const [activeLevel, setActiveLevel] = useState<number | null>(null);
   const [orbitAngle, setOrbitAngle] = useState(0);
-  /** Cinema plate: 0 Default · 1 Partial · 2 Full (bars + mindscape sync). */
   const [plateStage, setPlateStage] = useState(0);
-  /** False while springing to/from the rail so return-to-center animates. */
-  const [orbitLive, setOrbitLive] = useState(true);
+  /** True while nodes spring back to orbit after close — keeps transition: spring (not duration:0). */
+  const [orbitReturning, setOrbitReturning] = useState(false);
+  const isMobile = useIsMobile();
+  const reducedMotion = usePrefersReducedMotion();
   const angleRef = useRef(0);
+  const returnTimerRef = useRef<number | null>(null);
+
+  const cinemaFlashRef = useRef<HTMLDivElement | null>(null);
+  const cinemaArtRef = useRef<HTMLDivElement | null>(null);
+  const cinemaCopyRef = useRef<HTMLDivElement | null>(null);
 
   const active = useMemo(
     () => mindscapes.find((m) => m.level === activeLevel) ?? null,
@@ -214,45 +241,51 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
 
   const stage = plateStage;
   const selected = activeLevel != null;
-
   const plateLabels = ["Default", "Partial", "Full"] as const;
-
-  // Selecting a mindscape syncs the cinema plate to its unlock tier
-  useEffect(() => {
-    if (activeLevel != null) setPlateStage(unlockStage(activeLevel));
-  }, [activeLevel]);
 
   const lastName =
     agent.fullName.split(" ").slice(1).join(" ").toUpperCase() ||
     agent.codename.toUpperCase();
   const firstName = agent.codename.toUpperCase();
 
-  /** Agent Focus device from wiki; fall back to disc / circle icon. */
   const coreSrc =
     agent.media?.agentFocus ??
     agent.media?.mindscapeDisc ??
     agent.media?.circleIcon ??
     agent.media?.icon;
 
-  // Pause orbit on select; on clear, spring back then resume spinning
-  const wasSelectedRef = useRef(false);
-  useEffect(() => {
-    if (selected) {
-      wasSelectedRef.current = true;
-      setOrbitLive(false);
-      return;
-    }
-    if (wasSelectedRef.current) {
-      wasSelectedRef.current = false;
-      setOrbitLive(false);
-      const t = window.setTimeout(() => setOrbitLive(true), 780);
-      return () => window.clearTimeout(t);
-    }
-    setOrbitLive(true);
-  }, [selected]);
+  const selectLevel = useCallback(
+    (level: number | null) => {
+      if (level == null && activeLevel != null) {
+        setOrbitReturning(true);
+        if (returnTimerRef.current) window.clearTimeout(returnTimerRef.current);
+        returnTimerRef.current = window.setTimeout(() => {
+          setOrbitReturning(false);
+          returnTimerRef.current = null;
+        }, 780);
+      } else if (level != null) {
+        setOrbitReturning(false);
+        if (returnTimerRef.current) {
+          window.clearTimeout(returnTimerRef.current);
+          returnTimerRef.current = null;
+        }
+        setPlateStage(unlockStage(level));
+      }
+      setActiveLevel(level);
+    },
+    [activeLevel],
+  );
 
   useEffect(() => {
-    if (!orbitLive || selected) return;
+    return () => {
+      if (returnTimerRef.current) window.clearTimeout(returnTimerRef.current);
+    };
+  }, []);
+
+  const nodesOrbiting = !selected && !isMobile && !orbitReturning;
+
+  useEffect(() => {
+    if (!nodesOrbiting) return;
     let raf = 0;
     const start = performance.now();
     const base = angleRef.current;
@@ -265,7 +298,7 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [orbitLive, selected]);
+  }, [nodesOrbiting]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -276,30 +309,86 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
 
       if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         e.preventDefault();
-        setActiveLevel((current) => {
-          if (current == null) return mindscapes[0].level;
-          const idx = mindscapes.findIndex((m) => m.level === current);
-          return mindscapes[(idx + 1) % mindscapes.length].level;
-        });
+        const current = activeLevel;
+        const next =
+          current == null
+            ? mindscapes[0].level
+            : mindscapes[
+                (mindscapes.findIndex((m) => m.level === current) + 1) %
+                  mindscapes.length
+              ].level;
+        selectLevel(next);
       }
       if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
         e.preventDefault();
-        setActiveLevel((current) => {
-          if (current == null) return mindscapes[mindscapes.length - 1].level;
-          const idx = mindscapes.findIndex((m) => m.level === current);
-          return mindscapes[(idx - 1 + mindscapes.length) % mindscapes.length]
-            .level;
-        });
+        const current = activeLevel;
+        const next =
+          current == null
+            ? mindscapes[mindscapes.length - 1].level
+            : mindscapes[
+                (mindscapes.findIndex((m) => m.level === current) -
+                  1 +
+                  mindscapes.length) %
+                  mindscapes.length
+              ].level;
+        selectLevel(next);
       }
-      if (e.key === "Escape") setActiveLevel(null);
+      if (e.key === "Escape") selectLevel(null);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mindscapes]);
+  }, [mindscapes, activeLevel, selectLevel]);
+
+  const prevLevelRef = useRef<number | null>(null);
+
+  // Full cinematic open only from idle; node→node stays soft & continuous
+  useGSAP(
+    () => {
+      if (!active || reducedMotion) return;
+      const flash = cinemaFlashRef.current;
+      const copy = cinemaCopyRef.current;
+      if (!flash || !copy) return;
+
+      const isSwap =
+        prevLevelRef.current != null && prevLevelRef.current !== active.level;
+      prevLevelRef.current = active.level;
+
+      const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
+
+      if (isSwap) {
+        tl.fromTo(
+          copy,
+          { opacity: 0.4, y: 8 },
+          { opacity: 1, y: 0, duration: 0.28 },
+          0,
+        );
+      } else {
+        tl.fromTo(
+          flash,
+          { opacity: 0.7, scale: 0.45 },
+          { opacity: 0, scale: 1.6, duration: 0.55 },
+          0,
+        );
+        tl.fromTo(
+          copy,
+          { opacity: 0, x: -20 },
+          { opacity: 1, x: 0, duration: 0.4 },
+          0.12,
+        );
+      }
+
+      return () => {
+        tl.kill();
+      };
+    },
+    { dependencies: [activeLevel, reducedMotion], revertOnUpdate: false },
+  );
+
+  useEffect(() => {
+    if (activeLevel == null) prevLevelRef.current = null;
+  }, [activeLevel]);
 
   if (!mindscapes.length) return null;
-
-  const nodesOrbiting = orbitLive && !selected;
 
   return (
     <section id="mindscapes" className="relative scroll-mt-32 py-20 md:py-28">
@@ -319,6 +408,7 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
         <div className="pointer-events-none absolute inset-0 z-[5] overflow-hidden">
           <motion.p
             animate={{ opacity: selected ? 0.55 : 0.35, y: selected ? -8 : 0 }}
+            transition={{ duration: 0.7 }}
             className="absolute -bottom-[6%] left-0 right-0 text-center font-[family-name:var(--font-cinema)] text-[22vw] font-black uppercase leading-none tracking-[-0.04em] md:text-[18vw]"
             style={{
               color: agent.theme.primary,
@@ -329,6 +419,7 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
           </motion.p>
           <motion.p
             animate={{ opacity: selected ? 0.08 : 0.14, x: selected ? 8 : 0 }}
+            transition={{ duration: 0.7 }}
             className="absolute top-[10%] left-0 page-gutter font-[family-name:var(--font-cinema)] text-[12vw] font-black uppercase leading-none tracking-[-0.05em] text-white/90 md:text-[9vw]"
           >
             {firstName}
@@ -336,7 +427,6 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
         </div>
 
         <div className="absolute inset-0 z-[1]">
-          {/* Default always underlays; Partial M1–M3; Full M4–M6 */}
           <div className="absolute inset-0">
             <Image
               src={plates.default}
@@ -351,7 +441,7 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
           <motion.div
             className="absolute inset-0"
             animate={{ opacity: stage >= 1 ? 1 : 0 }}
-            transition={{ duration: 0.55 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
             <Image
               src={plates.partial}
@@ -365,7 +455,7 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
           <motion.div
             className="absolute inset-0"
             animate={{ opacity: stage >= 2 ? 1 : 0 }}
-            transition={{ duration: 0.55 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
             <Image
               src={plates.full}
@@ -378,7 +468,7 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
           </motion.div>
           <div
             className={cn(
-              "pointer-events-none absolute inset-0",
+              "pointer-events-none absolute inset-0 transition-colors duration-700",
               selected
                 ? "bg-gradient-to-r from-black/85 via-black/20 to-black/35"
                 : "bg-gradient-to-r from-black/45 via-transparent to-black/35",
@@ -387,15 +477,25 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/20" />
         </div>
 
-        {/* Center Agent Focus device — idle only */}
+        {/* Selection flash */}
+        <div
+          ref={cinemaFlashRef}
+          className="pointer-events-none absolute left-1/2 top-1/2 z-[25] h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0"
+          style={{
+            background: `radial-gradient(circle, ${agent.theme.primary}, transparent 70%)`,
+            boxShadow: `0 0 80px ${agent.theme.primary}`,
+          }}
+          aria-hidden
+        />
+
         <AnimatePresence>
           {!selected && coreSrc ? (
             <motion.div
               key="core"
               initial={{ opacity: 0, scale: 0.86, rotate: -6 }}
               animate={{ opacity: 1, scale: 1, rotate: 8 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.45 }}
+              exit={{ opacity: 0, scale: 0.9, filter: "blur(8px)" }}
+              transition={{ duration: 0.55 }}
               className="absolute left-1/2 top-1/2 z-10 h-[min(38vh,300px)] w-[min(38vh,300px)] -translate-x-1/2 -translate-y-1/2 md:h-[min(42vh,340px)] md:w-[min(42vh,340px)]"
             >
               <div
@@ -419,11 +519,41 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
           ) : null}
         </AnimatePresence>
 
+        {/* Cinema artwork — crossfade between nodes, no wait gap */}
+        <AnimatePresence initial={false}>
+          {active?.image ? (
+            <motion.div
+              key={`art-${active.level}`}
+              ref={cinemaArtRef}
+              className="pointer-events-none absolute inset-y-[12%] right-[4%] z-[12] hidden w-[min(38%,420px)] md:block"
+              initial={{ opacity: 0, x: 16 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -12 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="relative h-full w-full">
+                <Image
+                  src={active.image}
+                  alt=""
+                  fill
+                  className="object-contain object-right drop-shadow-[0_20px_60px_rgba(0,0,0,0.7)]"
+                  sizes="420px"
+                  quality={95}
+                />
+              </div>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+
         <div className="pointer-events-none absolute inset-0 z-20">
           {mindscapes.map((m, index) => {
             const pos = selected
-              ? convexLeftArc(index, mindscapes.length)
-              : orbitPosition(index, mindscapes.length, orbitAngle);
+              ? isMobile
+                ? mobileRail(index, mindscapes.length)
+                : convexLeftArc(index, mindscapes.length)
+              : isMobile
+                ? mobileArc(index, mindscapes.length)
+                : orbitPosition(index, mindscapes.length, orbitAngle);
 
             return (
               <MindscapeNode
@@ -436,7 +566,7 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
                 secondary={agent.theme.secondary}
                 background={agent.theme.background}
                 onClick={() =>
-                  setActiveLevel((cur) => (cur === m.level ? null : m.level))
+                  selectLevel(activeLevel === m.level ? null : m.level)
                 }
                 left={`${pos.x}%`}
                 top={`${pos.y}%`}
@@ -445,21 +575,36 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
           })}
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence>
           {active ? (
             <motion.aside
               key="cinema-side"
               role="dialog"
               aria-label={`Mindscape ${active.level}: ${active.title}`}
-              initial={{ opacity: 0, x: -48 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -36 }}
-              transition={{ type: "spring", stiffness: 280, damping: 28 }}
-              className="absolute inset-y-0 left-0 z-30 flex w-[min(100%,20.5rem)] flex-col border-r sm:w-[min(100%,22.5rem)] md:w-[min(42vw,26rem)]"
+              initial={
+                reducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 0, x: isMobile ? 0 : -48, y: isMobile ? 40 : 0 }
+              }
+              animate={{ opacity: 1, x: 0, y: 0 }}
+              exit={
+                reducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, x: isMobile ? 0 : -36, y: isMobile ? 24 : 0 }
+              }
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className={cn(
+                "absolute z-30 flex flex-col border",
+                isMobile
+                  ? "inset-x-0 bottom-0 max-h-[52%] rounded-t-none border-x-0 border-b-0"
+                  : "inset-y-0 left-0 w-[min(100%,20.5rem)] border-y-0 border-l-0 sm:w-[min(100%,22.5rem)] md:w-[min(42vw,26rem)]",
+              )}
               style={{
                 borderColor: `color-mix(in oklab, ${agent.theme.primary} 45%, transparent)`,
                 backgroundColor: `color-mix(in oklab, ${agent.theme.background} 92%, black)`,
-                boxShadow: `24px 0 80px rgba(0,0,0,0.55), inset -3px 0 0 color-mix(in oklab, ${agent.theme.primary} 55%, transparent)`,
+                boxShadow: isMobile
+                  ? `0 -24px 80px rgba(0,0,0,0.55), inset 0 3px 0 color-mix(in oklab, ${agent.theme.primary} 55%, transparent)`
+                  : `24px 0 80px rgba(0,0,0,0.55), inset -3px 0 0 color-mix(in oklab, ${agent.theme.primary} 55%, transparent)`,
               }}
             >
               <div
@@ -470,97 +615,112 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
               />
 
               <div
-                className="relative flex items-start justify-between gap-3 border-b px-5 py-4 md:px-6 md:py-5"
-                style={{
-                  borderColor: `color-mix(in oklab, ${agent.theme.primary} 22%, transparent)`,
-                }}
+                ref={cinemaCopyRef}
+                className="relative flex min-h-0 flex-1 flex-col"
               >
-                <div>
-                  <p
-                    className="font-[family-name:var(--font-agent)] text-[11px] font-semibold uppercase tracking-[0.28em]"
+                <div
+                  className="relative flex items-start justify-between gap-3 border-b px-5 py-4 md:px-6 md:py-5"
+                  style={{
+                    borderColor: `color-mix(in oklab, ${agent.theme.primary} 22%, transparent)`,
+                  }}
+                >
+                  <div>
+                    <p
+                      className="font-[family-name:var(--font-agent)] text-[11px] font-semibold uppercase tracking-[0.28em]"
+                      style={{ color: agent.theme.primary }}
+                    >
+                      Mindscape Cinema
+                    </p>
+                    <p
+                      className="mt-1 font-[family-name:var(--font-agent)] text-xs uppercase tracking-[0.2em]"
+                      style={{ color: agent.theme.muted }}
+                    >
+                      Awakening {String(active.level).padStart(2, "0")} /{" "}
+                      {String(mindscapes.length).padStart(2, "0")}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => selectLevel(null)}
+                    className="font-[family-name:var(--font-agent)] text-[11px] uppercase tracking-[0.2em] text-white/50 transition hover:text-white"
+                  >
+                    Close
+                  </button>
+                </div>
+
+                <div className="relative flex flex-1 flex-col justify-center overflow-y-auto px-5 py-6 md:px-6 md:py-8">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.div
+                      key={active.level}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <p
+                        className="font-[family-name:var(--font-agent)] text-[11px] font-semibold uppercase tracking-[0.26em]"
+                        style={{ color: agent.theme.primary }}
+                      >
+                        M{active.level}
+                      </p>
+                      <h3
+                        className="mt-2 font-[family-name:var(--font-agent)] text-2xl font-bold uppercase leading-[1.05] tracking-tight md:text-3xl"
+                        style={{ color: agent.theme.secondary }}
+                      >
+                        {active.title}
+                      </h3>
+                      <div
+                        className="mt-4 h-px w-16"
+                        style={{ backgroundColor: agent.theme.primary }}
+                      />
+                      <p className="mt-5 text-[15px] leading-relaxed text-white/90 md:text-base">
+                        {active.effect}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                <div
+                  className="relative flex items-center justify-between gap-3 border-t px-5 py-3.5 font-[family-name:var(--font-agent)] text-[11px] uppercase tracking-[0.2em] md:px-6"
+                  style={{
+                    borderColor: `color-mix(in oklab, ${agent.theme.primary} 22%, transparent)`,
+                    color: agent.theme.muted,
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const idx = mindscapes.findIndex(
+                        (m) => m.level === active.level,
+                      );
+                      selectLevel(
+                        mindscapes[
+                          (idx - 1 + mindscapes.length) % mindscapes.length
+                        ].level,
+                      );
+                    }}
                     style={{ color: agent.theme.primary }}
                   >
-                    Mindscape Cinema
-                  </p>
-                  <p
-                    className="mt-1 font-[family-name:var(--font-agent)] text-xs uppercase tracking-[0.2em]"
-                    style={{ color: agent.theme.muted }}
+                    ← Prev
+                  </button>
+                  <span>
+                    {active.level} / {mindscapes.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const idx = mindscapes.findIndex(
+                        (m) => m.level === active.level,
+                      );
+                      selectLevel(
+                        mindscapes[(idx + 1) % mindscapes.length].level,
+                      );
+                    }}
+                    style={{ color: agent.theme.primary }}
                   >
-                    Awakening {String(active.level).padStart(2, "0")} /{" "}
-                    {String(mindscapes.length).padStart(2, "0")}
-                  </p>
+                    Next →
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveLevel(null)}
-                  className="font-[family-name:var(--font-agent)] text-[11px] uppercase tracking-[0.2em] text-white/50 transition hover:text-white"
-                >
-                  Close
-                </button>
-              </div>
-
-              <div className="relative flex flex-1 flex-col justify-center overflow-y-auto px-5 py-6 md:px-6 md:py-8">
-                <p
-                  className="font-[family-name:var(--font-agent)] text-[11px] font-semibold uppercase tracking-[0.26em]"
-                  style={{ color: agent.theme.primary }}
-                >
-                  M{active.level}
-                </p>
-                <h3
-                  className="mt-2 font-[family-name:var(--font-agent)] text-2xl font-bold uppercase leading-[1.05] tracking-tight md:text-3xl"
-                  style={{ color: agent.theme.secondary }}
-                >
-                  {active.title}
-                </h3>
-                <div
-                  className="mt-4 h-px w-16"
-                  style={{ backgroundColor: agent.theme.primary }}
-                />
-                <p className="mt-5 text-[15px] leading-relaxed text-white/90 md:text-base">
-                  {active.effect}
-                </p>
-              </div>
-
-              <div
-                className="relative flex items-center justify-between gap-3 border-t px-5 py-3.5 font-[family-name:var(--font-agent)] text-[11px] uppercase tracking-[0.2em] md:px-6"
-                style={{
-                  borderColor: `color-mix(in oklab, ${agent.theme.primary} 22%, transparent)`,
-                  color: agent.theme.muted,
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    const idx = mindscapes.findIndex(
-                      (m) => m.level === active.level,
-                    );
-                    setActiveLevel(
-                      mindscapes[
-                        (idx - 1 + mindscapes.length) % mindscapes.length
-                      ].level,
-                    );
-                  }}
-                  style={{ color: agent.theme.primary }}
-                >
-                  ← Prev
-                </button>
-                <span>
-                  {active.level} / {mindscapes.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const idx = mindscapes.findIndex(
-                      (m) => m.level === active.level,
-                    );
-                    setActiveLevel(
-                      mindscapes[(idx + 1) % mindscapes.length].level,
-                    );
-                  }}
-                  style={{ color: agent.theme.primary }}
-                >
-                  Next →
-                </button>
               </div>
             </motion.aside>
           ) : null}
@@ -575,18 +735,22 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
               }}
             >
               {`Cinema · ${plateLabels[stage]}${
-                selected ? "" : " · bars switch plate · Esc clear"
+                selected ? "" : " · awaken a node · Esc clear"
               }`}
             </p>
-            <div className="flex gap-2" role="group" aria-label="Cinema plate stage">
+            <div
+              className="flex gap-2"
+              role="group"
+              aria-label="Cinema plate stage"
+            >
               {plateLabels.map((label, s) => {
-                const active = stage === s;
+                const barActive = stage === s;
                 const reached = stage >= s;
                 return (
                   <button
                     key={label}
                     type="button"
-                    aria-pressed={active}
+                    aria-pressed={barActive}
                     aria-label={`Show ${label} plate`}
                     title={label}
                     onClick={() => setPlateStage(s)}
@@ -595,7 +759,7 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
                       backgroundColor: reached
                         ? agent.theme.primary
                         : `color-mix(in oklab, ${agent.theme.primary} 18%, transparent)`,
-                      boxShadow: active
+                      boxShadow: barActive
                         ? `0 0 14px color-mix(in oklab, ${agent.theme.primary} 55%, transparent)`
                         : reached
                           ? `0 0 10px color-mix(in oklab, ${agent.theme.primary} 35%, transparent)`
