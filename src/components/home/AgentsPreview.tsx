@@ -1,5 +1,6 @@
 import { AgentCard } from "@/components/agents/AgentCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { StaggeredGrid } from "@/components/ui/StaggeredGrid";
 import type { Agent } from "@/types/agent";
 import Link from "next/link";
 
@@ -21,11 +22,14 @@ export function AgentsPreview({ agents }: { agents: Agent[] }) {
             View all →
           </Link>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggeredGrid
+          columns={3}
+          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {agents.map((agent, index) => (
             <AgentCard key={agent.slug} agent={agent} index={index} />
           ))}
-        </div>
+        </StaggeredGrid>
       </div>
     </section>
   );

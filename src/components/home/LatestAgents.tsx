@@ -1,5 +1,6 @@
 import { AgentCard } from "@/components/agents/AgentCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { StaggeredGrid } from "@/components/ui/StaggeredGrid";
 import type { Agent } from "@/types/agent";
 import Link from "next/link";
 
@@ -12,11 +13,14 @@ export function LatestAgents({ agents }: { agents: Agent[] }) {
           title="Latest Agents"
           description="Newest entries in the data layer — still placeholder content."
         />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <StaggeredGrid
+          columns={3}
+          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {agents.map((agent, index) => (
             <AgentCard key={agent.slug} agent={agent} index={index} />
           ))}
-        </div>
+        </StaggeredGrid>
         <div className="mt-16 border border-dashed border-white/15 p-10 text-center">
           <p className="font-[family-name:var(--font-display)] text-3xl uppercase tracking-wide text-white">
             Explore

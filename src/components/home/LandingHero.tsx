@@ -2,8 +2,9 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { Parallax } from "@/components/motion/Parallax";
+import { Placeholder } from "@/components/ui/Placeholder";
+import { StaggerText } from "@/components/ui/StaggerText";
 
 export function LandingHero() {
   return (
@@ -38,34 +39,25 @@ export function LandingHero() {
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl flex-col justify-end px-5 pb-16 md:justify-center md:px-8 md:pb-0">
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="font-mono text-[11px] uppercase tracking-[0.35em] text-cyan-300/80"
-        >
-          Zenless Zone Zero
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="mt-4 max-w-4xl font-[family-name:var(--font-display)] text-6xl uppercase leading-[0.92] tracking-tight text-white md:text-8xl"
-        >
-          Agents
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-5 max-w-md text-lg text-white/65"
-        >
-          Explore every agent.
-        </motion.p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-cyan-300/80">
+          <StaggerText divideBy="letter" delay={0.05}>
+            Zenless Zone Zero
+          </StaggerText>
+        </p>
+        <h1 className="mt-4 max-w-4xl font-[family-name:var(--font-display)] text-6xl uppercase leading-[0.92] tracking-tight text-white md:text-8xl">
+          <StaggerText divideBy="letter" delay={0.12}>
+            Agents
+          </StaggerText>
+        </h1>
+        <p className="mt-5 max-w-md text-lg text-white/65">
+          <StaggerText divideBy="word" delay={0.28}>
+            Explore every agent.
+          </StaggerText>
+        </p>
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: 0.6, delay: 0.45 }}
           className="mt-8 flex flex-wrap gap-3"
         >
           <Link

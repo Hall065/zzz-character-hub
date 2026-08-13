@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { StaggeredGrid } from "@/components/ui/StaggeredGrid";
 import type { Faction } from "@/data/factions";
 
 export function FactionsPreview({ factions }: { factions: Faction[] }) {
@@ -11,7 +12,7 @@ export function FactionsPreview({ factions }: { factions: Faction[] }) {
           title="Factions"
           description="Skeleton faction strip — each tile links to the factions index."
         />
-        <div className="grid gap-4 md:grid-cols-3">
+        <StaggeredGrid columns={3} className="grid gap-4 md:grid-cols-3">
           {factions.map((faction, i) => (
             <Link
               key={faction.id}
@@ -27,7 +28,7 @@ export function FactionsPreview({ factions }: { factions: Faction[] }) {
               <p className="mt-3 text-sm leading-relaxed text-white/50">{faction.blurb}</p>
             </Link>
           ))}
-        </div>
+        </StaggeredGrid>
       </div>
     </section>
   );

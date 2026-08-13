@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AgentCard } from "@/components/agents/AgentCard";
+import { StaggeredGrid } from "@/components/ui/StaggeredGrid";
 import type { Agent, Attribute, Specialty } from "@/types/agent";
 import { cn } from "@/lib/cn";
 
@@ -49,11 +50,14 @@ export function AgentGrid({ agents }: { agents: Agent[] }) {
           </button>
         ))}
       </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <StaggeredGrid
+        columns={3}
+        className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+      >
         {filtered.map((agent, index) => (
           <AgentCard key={agent.slug} agent={agent} index={index} />
         ))}
-      </div>
+      </StaggeredGrid>
       {filtered.length === 0 ? (
         <p className="mt-10 text-center text-white/45">No agents match this filter.</p>
       ) : null}

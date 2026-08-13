@@ -23,6 +23,10 @@ export const ellen: Agent = {
     particles: "water",
     motion: "fluid",
   },
+  media: {
+    icon: "/agents/ellen/icon.png",
+    card: "/agents/ellen/icon.png",
+  },
   skills: [
     {
       id: "na",

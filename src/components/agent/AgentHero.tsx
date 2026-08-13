@@ -36,6 +36,8 @@ export function AgentHero({ agent }: { agent: Agent }) {
   const pinRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLElement | null>(null);
   const bgLayerRef = useRef<HTMLDivElement | null>(null);
+  const bgDimRef = useRef<HTMLDivElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const charLayerRef = useRef<HTMLDivElement | null>(null);
   const bgMouseRef = useRef<HTMLDivElement | null>(null);
   const charMouseRef = useRef<HTMLDivElement | null>(null);
@@ -46,6 +48,35 @@ export function AgentHero({ agent }: { agent: Agent }) {
   const metaRef = useRef<HTMLDivElement | null>(null);
   const fadeRef = useRef<HTMLDivElement | null>(null);
   const scrollHintRef = useRef<HTMLSpanElement | null>(null);
+
+  /** Keep wallpaper looping — Chromium often stalls autoplay after GSAP pin/remount. */
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || !bgVideo) return;
+
+    const tryPlay = () => {
+      el.muted = true;
+      const p = el.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+
+    tryPlay();
+    el.addEventListener("loadeddata", tryPlay);
+    el.addEventListener("canplay", tryPlay);
+    el.addEventListener("suspend", tryPlay);
+
+    const onVis = () => {
+      if (document.visibilityState === "visible") tryPlay();
+    };
+    document.addEventListener("visibilitychange", onVis);
+
+    return () => {
+      el.removeEventListener("loadeddata", tryPlay);
+      el.removeEventListener("canplay", tryPlay);
+      el.removeEventListener("suspend", tryPlay);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [bgVideo, agent.slug]);
 
   /**
    * Mouse parallax on dedicated layers (GSAP quickTo).
@@ -155,7 +186,8 @@ export function AgentHero({ agent }: { agent: Agent }) {
         yPercent: isMobile ? 6 : 0,
         scale: isMobile ? 1.06 : 1.08,
       });
-      gsap.set(bgLayerRef.current, { scale: 1.12 });
+      gsap.set(bgLayerRef.current, { scale: 1.12, clearProps: "filter" });
+      gsap.set(bgDimRef.current, { opacity: 0 });
       gsap.set(hudRef.current, { y: 12 });
 
       const tl = gsap.timeline({
@@ -211,11 +243,12 @@ export function AgentHero({ agent }: { agent: Agent }) {
           bgLayerRef.current,
           {
             scale: 1,
-            filter: "brightness(0.72) saturate(0.9)",
             duration: 0.4,
           },
           0.55,
         )
+        // Dim via overlay — never CSS filter on the video ancestor (freezes Chromium playback)
+        .to(bgDimRef.current, { opacity: 1, duration: 0.4 }, 0.55)
         .to(fadeRef.current, { opacity: 1, duration: 0.35 }, 0.62)
         .to(
           hudRef.current,
@@ -270,6 +303,7 @@ export function AgentHero({ agent }: { agent: Agent }) {
                 >
                   {bgVideo ? (
                     <video
+                      ref={videoRef}
                       className="absolute inset-0 h-full w-full object-cover opacity-60"
                       src={bgVideo}
                       poster={bgSrc}
@@ -277,7 +311,7 @@ export function AgentHero({ agent }: { agent: Agent }) {
                       muted
                       loop
                       playsInline
-                      preload="metadata"
+                      preload="auto"
                       aria-hidden
                     />
                   ) : bgSrc ? (
@@ -296,6 +330,13 @@ export function AgentHero({ agent }: { agent: Agent }) {
                       quality={90}
                     />
                   ) : null}
+
+                  {/* Scroll dim — sibling overlay so <video> never sits under CSS filter */}
+                  <div
+                    ref={bgDimRef}
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-black/35 opacity-0"
+                  />
 
                   <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/25" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[var(--agent-bg,#070e08)] via-transparent to-black/40" />

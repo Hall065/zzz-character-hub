@@ -430,6 +430,7 @@ export const anby: Agent = {
       agentSlug: "ellen",
       name: "Ellen",
       label: "Roster link",
+      icon: "/agents/shared/ellen-icon.png",
       note: "Placeholder social link inside this hub until more Cunning Hares / Electric agents are added.",
     },
   ],
