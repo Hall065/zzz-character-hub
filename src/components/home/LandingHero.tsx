@@ -1,83 +1,88 @@
 "use client";
 
-import { motion } from "framer-motion";
-import Link from "next/link";
-import { Parallax } from "@/components/motion/Parallax";
-import { Placeholder } from "@/components/ui/Placeholder";
-import { StaggerText } from "@/components/ui/StaggerText";
+import { useMemo } from "react";
+import { BooksShowcase, type BookCfg } from "@/components/ui/books-showcase";
+import type { Agent } from "@/types/agent";
 
-export function LandingHero() {
+function booksFromAgents(agents: Agent[]): BookCfg[] {
+  const newest =
+    [...agents].reverse().find((agent) => agent.latest) ?? agents[0];
+
+  return [
+    {
+      id: "hub",
+      title: "Character Hub",
+      author: "New Eridu",
+      year: "2026",
+      stars: 5,
+      desc: "Fan showcase of Zenless Zone Zero — landing, dossiers, and how the hub is put together. Not affiliated with HoYoverse.",
+      spineBg: "#141a32",
+      spineInk: "#fdfbf4",
+      spineFont: "700 42px Georgia",
+      backBg: "#141a32",
+      backInk: "253,251,244",
+      edge: "#e0d6c8",
+      chapters: ["About", "Stack", "Dossiers", "Factions"],
+      href: "/about",
+      secondaryHref: "/factions",
+    },
+    {
+      id: "newest",
+      title: "New Character",
+      author: newest?.fullName ?? newest?.codename ?? "Zenless Zone Zero",
+      year: newest?.number ?? "—",
+      stars: 5,
+      desc:
+        newest?.summary ??
+        "Open the latest agent dossier — profile, skills, build, and gallery.",
+      spineBg: "#1e1e1e",
+      spineInk: "#fdfbf4",
+      spineFont: "700 42px Georgia",
+      backBg: "#1e1e1e",
+      backInk: "255,255,255",
+      edge: "#e0d6c8",
+      chapters: ["Profile", "Skills", "Build", "Mindscapes", "Gallery"],
+      href: newest ? `/agents/${newest.slug}` : "/agents",
+      secondaryHref: "/agents",
+    },
+    {
+      id: "news",
+      title: "Updates",
+      author: "ZZZ Character Hub",
+      year: "2026",
+      stars: 5,
+      desc: "What just landed on the hub — new dossiers, visual passes, and site notes. Check back as the roster grows.",
+      spineBg: "#d9a05b",
+      spineInk: "#3c2a1e",
+      spineFont: "700 42px Georgia",
+      backBg: "#d9a05b",
+      backInk: "60,42,30",
+      edge: "#c8b093",
+      chapters: ["Latest", "Dossiers", "Visual", "Notes"],
+      href: "/news",
+      secondaryHref: "/about",
+    },
+  ];
+}
+
+export function LandingHero({ agents }: { agents: Agent[] }) {
+  const books = useMemo(() => booksFromAgents(agents), [agents]);
+
   return (
-    <section className="relative min-h-[100svh] overflow-hidden pt-16">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(56,189,248,0.12),transparent_45%),radial-gradient(ellipse_at_80%_60%,rgba(251,146,60,0.08),transparent_40%),linear-gradient(180deg,#07090d_0%,#0b1018_55%,#07090d_100%)]" />
-
-      <div className="absolute inset-0">
-        <Parallax speed={50} className="absolute left-[-8%] top-[18%] w-[38%] opacity-40">
-          <motion.div
-            animate={{ y: [0, -14, 0] }}
-            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Placeholder label="Layer · Background cast" aspect="portrait" tone="#101826" />
-          </motion.div>
-        </Parallax>
-        <Parallax speed={90} className="absolute right-[-4%] top-[12%] w-[42%] opacity-55">
-          <motion.div
-            animate={{ y: [0, 18, 0] }}
-            transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Placeholder label="Layer · Mid depth agents" aspect="portrait" tone="#152033" />
-          </motion.div>
-        </Parallax>
-        <Parallax speed={130} className="absolute bottom-[-8%] left-[22%] w-[55%] opacity-70">
-          <motion.div
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Placeholder label="Layer · Foreground composition" aspect="wide" tone="#1a2740" />
-          </motion.div>
-        </Parallax>
-      </div>
-
-      <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl flex-col justify-end px-5 pb-16 md:justify-center md:px-8 md:pb-0">
-        <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-cyan-300/80">
-          <StaggerText divideBy="letter" delay={0.05}>
-            Zenless Zone Zero
-          </StaggerText>
-        </p>
-        <h1 className="mt-4 max-w-4xl font-[family-name:var(--font-display)] text-6xl uppercase leading-[0.92] tracking-tight text-white md:text-8xl">
-          <StaggerText divideBy="letter" delay={0.12}>
-            Agents
-          </StaggerText>
-        </h1>
-        <p className="mt-5 max-w-md text-lg text-white/65">
-          <StaggerText divideBy="word" delay={0.28}>
-            Explore every agent.
-          </StaggerText>
-        </p>
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.45 }}
-          className="mt-8 flex flex-wrap gap-3"
-        >
-          <Link
-            href="/agents"
-            className="bg-white px-6 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-black transition hover:bg-cyan-200"
-          >
-            Browse Agents
-          </Link>
-          <a
-            href="#featured"
-            className="border border-white/20 px-6 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-white/80 transition hover:border-white/50 hover:text-white"
-          >
-            Featured
-          </a>
-        </motion.div>
-      </div>
-
-      <div className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.3em] text-white/35">
-        Scroll
-      </div>
+    <section className="relative h-[100svh] overflow-hidden pt-16">
+      <div className="books-aurora pointer-events-none absolute inset-0" />
+      <BooksShowcase
+        books={books}
+        heroTitle=""
+        showNav={false}
+        className="relative h-full min-h-0"
+        themeColors={{
+          bgLight: "transparent",
+          bgDark: "transparent",
+          foregroundLight: "#f4f7fb",
+          foregroundDark: "#f4f7fb",
+        }}
+      />
     </section>
   );
 }

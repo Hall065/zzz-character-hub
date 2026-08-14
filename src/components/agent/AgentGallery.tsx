@@ -9,7 +9,7 @@ import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { Placeholder } from "@/components/ui/Placeholder";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
-import { usePrefersReducedMotion } from "@/lib/media";
+import { useMediaQuery, usePrefersReducedMotion } from "@/lib/media";
 import type { Agent, GalleryItem } from "@/types/agent";
 
 gsap.registerPlugin(useGSAP);
@@ -229,11 +229,15 @@ export function AgentGallery({ agent }: { agent: Agent }) {
   const [viewer, setViewer] = useState<GalleryItem | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
+  const finePointer = useMediaQuery("(pointer: fine)", true);
 
   useGSAP(
     () => {
       const root = gridRef.current;
-      if (!root || reducedMotion) return;
+      // Hover accordion is the gallery's main interaction — keep it on desktop
+      // even when Windows "Animation effects" maps to prefers-reduced-motion
+      // (common on lab PCs). Skip only on coarse pointers (touch).
+      if (!root || !finePointer) return;
 
       const bandEls = Array.from(
         root.querySelectorAll<HTMLElement>("[data-bento-band]"),
@@ -262,7 +266,7 @@ export function AgentGallery({ agent }: { agent: Agent }) {
       });
 
       const ease = "power3.out";
-      const dur = 0.6;
+      const dur = reducedMotion ? 0.22 : 0.6;
 
       const clear = () => {
         bandEls.forEach((band) => {
@@ -285,7 +289,7 @@ export function AgentGallery({ agent }: { agent: Agent }) {
           if (media) {
             gsap.to(media, {
               scale: 1,
-              duration: 0.75,
+              duration: reducedMotion ? 0.22 : 0.75,
               ease,
               overwrite: "auto",
             });
@@ -336,7 +340,7 @@ export function AgentGallery({ agent }: { agent: Agent }) {
           if (media) {
             gsap.to(media, {
               scale: isActive ? 1.06 : 1,
-              duration: 0.75,
+              duration: reducedMotion ? 0.22 : 0.75,
               ease,
               overwrite: "auto",
             });
@@ -367,7 +371,7 @@ export function AgentGallery({ agent }: { agent: Agent }) {
         });
       };
     },
-    { dependencies: [bands.length, reducedMotion], scope: gridRef },
+    { dependencies: [bands.length, reducedMotion, finePointer], scope: gridRef },
   );
 
   useEffect(() => {

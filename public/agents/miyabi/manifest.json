@@ -1,0 +1,88 @@
+{
+  "character": "Hoshimi Miyabi",
+  "slug": "miyabi",
+  "wikiMedia": "https://zenless-zone-zero.fandom.com/wiki/Hoshimi_Miyabi/Media",
+  "fetchedAt": "2026-08-14T16:32:04.706Z",
+  "files": [
+    {
+      "local": "portrait.png",
+      "wikiTitle": "File:Agent Hoshimi Miyabi Dignified Blossom Portrait.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/d3/Agent_Hoshimi_Miyabi_Dignified_Blossom_Portrait.png/revision/latest?cb=20260506082652",
+      "width": 1536,
+      "height": 2224,
+      "mime": "image/png"
+    },
+    {
+      "local": "icon.png",
+      "wikiTitle": "File:Agent Hoshimi Miyabi Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/94/Agent_Hoshimi_Miyabi_Icon.png/revision/latest?cb=20251124024758",
+      "width": 283,
+      "height": 307,
+      "mime": "image/png"
+    },
+    {
+      "local": "circle-icon.png",
+      "wikiTitle": "File:Agent Hoshimi Miyabi Circle Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/fa/Agent_Hoshimi_Miyabi_Circle_Icon.png/revision/latest?cb=20250608102905",
+      "width": 142,
+      "height": 142,
+      "mime": "image/png"
+    },
+    {
+      "local": "introduction.png",
+      "wikiTitle": "File:Agent Miyabi Introduction.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/6/65/Agent_Miyabi_Introduction.png/revision/latest?cb=20221118041959",
+      "width": 1440,
+      "height": 1920,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game.png",
+      "wikiTitle": "File:Agent Hoshimi Miyabi Dignified Blossom In-Game.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/92/Agent_Hoshimi_Miyabi_Dignified_Blossom_In-Game.png/revision/latest?cb=20260616215313",
+      "width": 720,
+      "height": 1280,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game-city.png",
+      "wikiTitle": "File:Agent Hoshimi Miyabi Dignified Blossom In-Game City.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/c/c5/Agent_Hoshimi_Miyabi_Dignified_Blossom_In-Game_City.png/revision/latest?cb=20260616215324",
+      "width": 720,
+      "height": 1280,
+      "mime": "image/png"
+    },
+    {
+      "local": "hoyolab-announcement.png",
+      "wikiTitle": "File:Agent Miyabi HoYoLAB Announcement.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/4/40/Agent_Miyabi_HoYoLAB_Announcement.png/revision/latest?cb=20221118042447",
+      "width": 1280,
+      "height": 720,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2026.png",
+      "wikiTitle": "File:Hoshimi Miyabi Birthday 2026 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/4/44/Hoshimi_Miyabi_Birthday_2026_Artwork.png/revision/latest?cb=20260619041717",
+      "width": 2286,
+      "height": 3536,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2025.png",
+      "wikiTitle": "File:Asaba Harumasa Birthday 2025 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/2/2f/Asaba_Harumasa_Birthday_2025_Artwork.png/revision/latest?cb=20250719045110",
+      "width": 1440,
+      "height": 1920,
+      "mime": "image/png"
+    },
+    {
+      "local": "ridu-closeup.png",
+      "wikiTitle": "File:Ridu Close-Ups Hoshimi Miyabi.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/c/ca/Ridu_Close-Ups_Hoshimi_Miyabi.png/revision/latest?cb=20241223020042",
+      "width": 2048,
+      "height": 1152,
+      "mime": "image/png"
+    }
+  ]
+}

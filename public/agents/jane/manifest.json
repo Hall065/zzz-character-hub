@@ -1,0 +1,72 @@
+{
+  "character": "Jane Doe",
+  "slug": "jane",
+  "wikiMedia": "https://zenless-zone-zero.fandom.com/wiki/Jane_Doe/Media",
+  "fetchedAt": "2026-08-14T16:32:29.800Z",
+  "files": [
+    {
+      "local": "portrait.png",
+      "wikiTitle": "File:Agent Jane Doe Nocturne of Light Portrait.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/53/Agent_Jane_Doe_Nocturne_of_Light_Portrait.png/revision/latest?cb=20251230075948",
+      "width": 776,
+      "height": 2088,
+      "mime": "image/png"
+    },
+    {
+      "local": "icon.png",
+      "wikiTitle": "File:Agent Jane Doe Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e7/Agent_Jane_Doe_Icon.png/revision/latest?cb=20241226185547",
+      "width": 283,
+      "height": 307,
+      "mime": "image/png"
+    },
+    {
+      "local": "circle-icon.png",
+      "wikiTitle": "File:Agent Jane Doe Circle Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/7/75/Agent_Jane_Doe_Circle_Icon.png/revision/latest?cb=20250608103806",
+      "width": 142,
+      "height": 142,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game.png",
+      "wikiTitle": "File:Agent Jane Doe In-Game.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/2/20/Agent_Jane_Doe_In-Game.png/revision/latest?cb=20250427182734",
+      "width": 555,
+      "height": 986,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game-city.png",
+      "wikiTitle": "File:Agent Jane Doe In-Game City.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/8/86/Agent_Jane_Doe_In-Game_City.png/revision/latest?cb=20251230154535",
+      "width": 590,
+      "height": 1049,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2026.png",
+      "wikiTitle": "File:Jane Doe Birthday 2026 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/f3/Jane_Doe_Birthday_2026_Artwork.png/revision/latest?cb=20260216041742",
+      "width": 2286,
+      "height": 3536,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2025.png",
+      "wikiTitle": "File:Jane Doe Birthday 2025 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/8/80/Jane_Doe_Birthday_2025_Artwork.png/revision/latest?cb=20250216044401",
+      "width": 1440,
+      "height": 1920,
+      "mime": "image/png"
+    },
+    {
+      "local": "ridu-closeup.png",
+      "wikiTitle": "File:Ridu Close-Ups Jane Doe.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/b/bf/Ridu_Close-Ups_Jane_Doe.png/revision/latest?cb=20240905085751",
+      "width": 2560,
+      "height": 1440,
+      "mime": "image/png"
+    }
+  ]
+}

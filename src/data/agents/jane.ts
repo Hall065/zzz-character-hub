@@ -23,6 +23,15 @@ export const jane: Agent = {
     particles: "graffiti",
     motion: "sharp",
   },
+  media: {
+    portrait: "/agents/jane/portrait.png",
+    icon: "/agents/jane/icon.png",
+    circleIcon: "/agents/jane/circle-icon.png",
+    combat: "/agents/jane/in-game.png",
+    city: "/agents/jane/in-game-city.png",
+    card: "/agents/jane/portrait.png",
+    heroCharacter: "/agents/jane/portrait.png",
+  },
   skills: [
     {
       id: "na",

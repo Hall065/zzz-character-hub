@@ -1,0 +1,72 @@
+{
+  "character": "Ellen Joe",
+  "slug": "ellen",
+  "wikiMedia": "https://zenless-zone-zero.fandom.com/wiki/Ellen_Joe/Media",
+  "fetchedAt": "2026-08-14T16:32:47.773Z",
+  "files": [
+    {
+      "local": "portrait.png",
+      "wikiTitle": "File:Agent Ellen Joe On Campus Portrait.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/97/Agent_Ellen_Joe_On_Campus_Portrait.png/revision/latest?cb=20250122220814",
+      "width": 1434,
+      "height": 1890,
+      "mime": "image/png"
+    },
+    {
+      "local": "icon.png",
+      "wikiTitle": "File:Agent Ellen Joe Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/ed/Agent_Ellen_Joe_Icon.png/revision/latest?cb=20251215071723",
+      "width": 283,
+      "height": 307,
+      "mime": "image/png"
+    },
+    {
+      "local": "circle-icon.png",
+      "wikiTitle": "File:Agent Ellen Joe Circle Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/8/86/Agent_Ellen_Joe_Circle_Icon.png/revision/latest?cb=20250608103701",
+      "width": 142,
+      "height": 142,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game.png",
+      "wikiTitle": "File:Agent Ellen Joe In-Game.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/f8/Agent_Ellen_Joe_In-Game.png/revision/latest?cb=20250427190022",
+      "width": 735,
+      "height": 1302,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game-city.png",
+      "wikiTitle": "File:Agent Ellen Joe In-Game City.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/91/Agent_Ellen_Joe_In-Game_City.png/revision/latest?cb=20251230154347",
+      "width": 595,
+      "height": 1058,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2026.png",
+      "wikiTitle": "File:Ellen Joe Birthday 2026 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/4/4c/Ellen_Joe_Birthday_2026_Artwork.png/revision/latest?cb=20260104040426",
+      "width": 1440,
+      "height": 1920,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2025.png",
+      "wikiTitle": "File:Alexandrina Sebastiane Birthday 2025 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/de/Alexandrina_Sebastiane_Birthday_2025_Artwork.png/revision/latest?cb=20250923050302",
+      "width": 1440,
+      "height": 1920,
+      "mime": "image/png"
+    },
+    {
+      "local": "ridu-closeup.png",
+      "wikiTitle": "File:Ridu Close-Ups Ellen Joe.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/2/23/Ridu_Close-Ups_Ellen_Joe.png/revision/latest?cb=20240704083739",
+      "width": 2560,
+      "height": 1440,
+      "mime": "image/png"
+    }
+  ]
+}

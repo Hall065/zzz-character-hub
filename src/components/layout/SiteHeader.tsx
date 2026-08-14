@@ -3,6 +3,7 @@ import Link from "next/link";
 const links = [
   { href: "/agents", label: "Agents" },
   { href: "/factions", label: "Factions" },
+  { href: "/news", label: "Updates" },
   { href: "/about", label: "About" },
 ];
 

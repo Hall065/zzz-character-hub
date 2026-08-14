@@ -23,6 +23,16 @@ export const miyabi: Agent = {
     particles: "ice",
     motion: "smooth",
   },
+  media: {
+    portrait: "/agents/miyabi/portrait.png",
+    icon: "/agents/miyabi/icon.png",
+    circleIcon: "/agents/miyabi/circle-icon.png",
+    introduction: "/agents/miyabi/introduction.png",
+    combat: "/agents/miyabi/in-game.png",
+    city: "/agents/miyabi/in-game-city.png",
+    card: "/agents/miyabi/introduction.png",
+    heroCharacter: "/agents/miyabi/portrait.png",
+  },
   skills: [
     {
       id: "na",

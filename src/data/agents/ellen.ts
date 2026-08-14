@@ -24,8 +24,13 @@ export const ellen: Agent = {
     motion: "fluid",
   },
   media: {
+    portrait: "/agents/ellen/portrait.png",
     icon: "/agents/ellen/icon.png",
-    card: "/agents/ellen/icon.png",
+    circleIcon: "/agents/ellen/circle-icon.png",
+    combat: "/agents/ellen/in-game.png",
+    city: "/agents/ellen/in-game-city.png",
+    card: "/agents/ellen/portrait.png",
+    heroCharacter: "/agents/ellen/portrait.png",
   },
   skills: [
     {
