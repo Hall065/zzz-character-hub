@@ -27,7 +27,7 @@ export interface BookCfg {
   /** @deprecated use images.front */
   coverURL?: string | null;
 
-  // Page-edge trim color.
+  // Board / jacket edge color (front, back, spine thickness). Pages stay cream/white.
   edge?: string;
   backBg?: string;
   backInk?: string;
@@ -35,10 +35,19 @@ export interface BookCfg {
   spineInk?: string;
   spineFont?: string;
   chapters?: string[];
+  /** Small label above the meta row (replaces “Goodreads”). */
+  badge?: string;
+  /** Meta line under the description (faction / archive / bulletin). */
+  meta?: string;
   /** Hub route opened from the detail-panel primary button. */
   href?: string;
-  /** Optional second destination (Audiobook button). */
+  primaryLabel?: string;
+  /** Optional second destination. */
   secondaryHref?: string;
+  secondaryLabel?: string;
+  /** Optional third destination (cream pill). */
+  tertiaryHref?: string;
+  tertiaryLabel?: string;
 }
 
 export interface BooksShowcaseProps {
@@ -380,26 +389,6 @@ export function BooksShowcase({
     const striV = striationTexture(true);
     const striH = striationTexture(false);
 
-    const endpaperTex = (function () {
-      const s = 512,
-        c = mkCanvas(s, s),
-        x = c.getContext('2d')!;
-      x.fillStyle = '#f3edde';
-      x.fillRect(0, 0, s, s);
-      for (let i = 0; i < 1400; i++) {
-        x.fillStyle = 'rgba(120,105,70,' + (0.04 + Math.random() * 0.08).toFixed(3) + ')';
-        x.fillRect(Math.random() * s, Math.random() * s, 1.4, 1.4);
-      }
-      const g = x.createLinearGradient(0, 0, s, 0);
-      g.addColorStop(0, 'rgba(0,0,0,.07)');
-      g.addColorStop(0.12, 'rgba(0,0,0,0)');
-      g.addColorStop(0.88, 'rgba(0,0,0,0)');
-      g.addColorStop(1, 'rgba(0,0,0,.07)');
-      x.fillStyle = g;
-      x.fillRect(0, 0, s, s);
-      return tex(c);
-    })();
-
     const blobTex = (function () {
       const s = 256,
         c = mkCanvas(s, s),
@@ -583,7 +572,6 @@ export function BooksShowcase({
     const paperFlat = std({ color: 0xf2ecdd, roughness: 0.95, envMapIntensity: 0.2 });
     const striMatV = std({ map: striV, bumpMap: striV, bumpScale: 0.0025, roughness: 0.95, envMapIntensity: 0.2 });
     const striMatH = std({ map: striH, bumpMap: striH, bumpScale: 0.0025, roughness: 0.95, envMapIntensity: 0.2 });
-    const endpaperMat = std({ map: endpaperTex, roughness: 0.9, envMapIntensity: 0.25 });
     const pageMats = [0xf4eee0, 0xf1ebdb, 0xf6f0e3].map((c) =>
       std({ color: c, roughness: 0.92, envMapIntensity: 0.22, side: THREE.DoubleSide }),
     );
@@ -627,8 +615,8 @@ export function BooksShowcase({
 
       const indexPageMat = std({ map: makeIndexPageTex(cfg.chapters), roughness: 0.92, envMapIntensity: 0.2, side: THREE.DoubleSide });
 
-      const edgeColor = cfg.edge ?? '#eee4cf';
-      const mEdge = std({ color: edgeColor, bumpMap: laminateBump, bumpScale: 0.0035, roughness: 0.68, envMapIntensity: 0.3 });
+      const edgeColor = cfg.edge ?? '#0a0a0a';
+      const mEdge = std({ color: edgeColor, bumpMap: laminateBump, bumpScale: 0.002, roughness: 0.72, envMapIntensity: 0.18 });
       const mFront = std({ bumpMap: laminateBump, bumpScale: 0.0035, roughness: 0.54, envMapIntensity: 0.28 });
       const mBack = std({ bumpMap: laminateBump, bumpScale: 0.0035, roughness: 0.58, envMapIntensity: 0.26 });
       const mSpine = std({ bumpMap: clothBump, bumpScale: 0.006, roughness: 0.78, envMapIntensity: 0.22 });
@@ -664,7 +652,8 @@ export function BooksShowcase({
 
       const backPivot = new THREE.Group();
       backPivot.position.set(-W / 2 - HINGE_OVERLAP, 0, BPIVOT_Z);
-      const backMesh = new THREE.Mesh(coverGeo, [mEdge, mEdge, mEdge, mEdge, endpaperMat, mBack]);
+      // Inner cover faces use mEdge (black) so cream endpaper never peeks past the jacket.
+      const backMesh = new THREE.Mesh(coverGeo, [mEdge, mEdge, mEdge, mEdge, mEdge, mBack]);
       backMesh.position.x = (W + OV) / 2;
       backMesh.castShadow = backMesh.receiveShadow = true;
       backPivot.add(backMesh);
@@ -672,13 +661,20 @@ export function BooksShowcase({
 
       const pivot = new THREE.Group();
       pivot.position.set(-W / 2 - HINGE_OVERLAP, 0, PIVOT_Z);
-      const frontMesh = new THREE.Mesh(coverGeo, [mEdge, mEdge, mEdge, mEdge, mFront, endpaperMat]);
+      const frontMesh = new THREE.Mesh(coverGeo, [mEdge, mEdge, mEdge, mEdge, mFront, mEdge]);
       frontMesh.position.x = (W + OV) / 2;
       frontMesh.castShadow = frontMesh.receiveShadow = true;
       pivot.add(frontMesh);
       float.add(pivot);
 
-      const spine = new THREE.Mesh(spineGeo, mSpine);
+      const spine = new THREE.Mesh(spineGeo, [
+        mEdge,
+        mSpine,
+        mEdge,
+        mEdge,
+        mEdge,
+        mEdge,
+      ]);
       spine.position.set(-W / 2 - 0.013, 0, 0);
       spine.castShadow = true;
       float.add(spine);
@@ -777,7 +773,7 @@ export function BooksShowcase({
     books.forEach(buildBook);
     const bookByHit = (m: THREE.Object3D) => bookInstances.find((b) => b.hit === m)!;
 
-    // Floating leaves (detail view)
+    // Floating ZZZ / Hollow particles (detail view)
     const leaves = {
       items: [] as any[],
       anchor: null as Book | null,
@@ -807,44 +803,163 @@ export function BooksShowcase({
         const w = RM ? 0.15 : 1;
         this.items.forEach((l) => {
           l.kick.multiplyScalar(Math.exp(-1.15 * dt));
+          const drift =
+            l.kind === 'spark'
+              ? 0.55
+              : l.kind === 'chip'
+                ? 0.28
+                : 0.4;
           l.mesh.position.set(
-            ap.x + l.hx + Math.sin(t * l.sp + l.ph) * 0.4 * w + l.kick.x,
-            ap.y + l.hy + Math.cos(t * l.sp * 0.83 + l.ph * 1.3) * 0.3 * w + l.kick.y,
+            ap.x + l.hx + Math.sin(t * l.sp + l.ph) * drift * w + l.kick.x,
+            ap.y + l.hy + Math.cos(t * l.sp * 0.83 + l.ph * 1.3) * (drift * 0.75) * w + l.kick.y,
             ap.z * 0.4 + l.hz + l.kick.z,
           );
-          l.mesh.rotation.x += l.rv.x * dt * (0.3 + w);
-          l.mesh.rotation.y += l.rv.y * dt * (0.3 + w);
-          l.mesh.rotation.z += l.rv.z * dt * (0.3 + w);
-          const s = l.s.update(dt);
-          l.mesh.scale.setScalar(Math.max(s, 0.0001));
-          if (l.s.t === 0 && s < 0.01) l.mesh.visible = false;
+          if (l.kind === 'spark') {
+            l.mesh.rotation.z += l.rv.z * dt * (0.4 + w);
+            const pulse = 0.82 + Math.sin(t * l.sp * 4.2 + l.ph) * 0.18;
+            const s = Math.max(l.s.update(dt), 0.0001) * pulse;
+            l.mesh.scale.setScalar(s);
+          } else {
+            l.mesh.rotation.x += l.rv.x * dt * (0.3 + w);
+            l.mesh.rotation.y += l.rv.y * dt * (0.3 + w);
+            l.mesh.rotation.z += l.rv.z * dt * (0.3 + w);
+            const s = l.s.update(dt);
+            l.mesh.scale.setScalar(Math.max(s, 0.0001));
+          }
+          if (l.s.t === 0 && l.s.v < 0.01) l.mesh.visible = false;
         });
       },
     };
     (function buildLeaves() {
-      const shape = new THREE.Shape();
-      shape.moveTo(0, -0.5);
-      shape.bezierCurveTo(0.3, -0.28, 0.3, 0.22, 0, 0.55);
-      shape.bezierCurveTo(-0.3, 0.22, -0.3, -0.28, 0, -0.5);
-      const geo = new THREE.ShapeGeometry(shape, 10);
-      const cols = [0x3e7c3f, 0x57944a, 0x2f6136, 0x6aa557];
-      for (let i = 0; i < 16; i++) {
-        const mat = std({ color: cols[i % 4], roughness: 0.55, envMapIntensity: 0.3, side: THREE.DoubleSide });
-        const mesh = new THREE.Mesh(geo, mat);
+      const neon = [
+        { hex: 0x67e8f9, rgb: '103,232,249' }, // cyan
+        { hex: 0xd29a23, rgb: '210,154,35' }, // archive yellow
+        { hex: 0xf591ac, rgb: '245,145,172' }, // soft pink
+        { hex: 0x96a2de, rgb: '150,162,222' }, // peri blue
+        { hex: 0xb6ff4a, rgb: '182,255,74' }, // electric lime
+      ];
+
+      function sparkTex(rgb: string) {
+        const c = mkCanvas(64, 64);
+        const x = c.getContext('2d')!;
+        const g = x.createRadialGradient(32, 32, 0, 32, 32, 30);
+        g.addColorStop(0, `rgba(${rgb},1)`);
+        g.addColorStop(0.35, `rgba(${rgb},0.55)`);
+        g.addColorStop(1, `rgba(${rgb},0)`);
+        x.fillStyle = g;
+        x.fillRect(0, 0, 64, 64);
+        x.strokeStyle = `rgba(${rgb},0.9)`;
+        x.lineWidth = 2;
+        x.beginPath();
+        x.moveTo(32, 8);
+        x.lineTo(32, 56);
+        x.moveTo(8, 32);
+        x.lineTo(56, 32);
+        x.stroke();
+        const t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        return t;
+      }
+
+      function shardGeo() {
+        const shape = new THREE.Shape();
+        shape.moveTo(0, 0.62);
+        shape.lineTo(0.28, 0.08);
+        shape.lineTo(0.12, -0.55);
+        shape.lineTo(-0.18, -0.42);
+        shape.lineTo(-0.26, 0.12);
+        shape.closePath();
+        return new THREE.ShapeGeometry(shape, 2);
+      }
+
+      function chipGeo() {
+        return new THREE.PlaneGeometry(0.55, 0.22);
+      }
+
+      function chipTex(rgb: string) {
+        const c = mkCanvas(128, 48);
+        const x = c.getContext('2d')!;
+        x.fillStyle = 'rgba(8,10,16,0.92)';
+        x.strokeStyle = `rgba(${rgb},0.95)`;
+        x.lineWidth = 4;
+        rr(x, 4, 4, 120, 40, 8);
+        x.fill();
+        x.stroke();
+        x.fillStyle = `rgba(${rgb},0.95)`;
+        x.font = '700 16px monospace';
+        x.fillText('HDD', 16, 30);
+        x.fillRect(78, 14, 8, 20);
+        x.fillRect(92, 14, 8, 20);
+        x.fillRect(106, 14, 8, 20);
+        const t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        return t;
+      }
+
+      const shard = shardGeo();
+      const chip = chipGeo();
+
+      for (let i = 0; i < 22; i++) {
+        const col = neon[i % neon.length];
+        const kind = i % 5 === 0 ? 'chip' : i % 3 === 0 ? 'spark' : 'shard';
+        let mesh: THREE.Mesh;
+        let size = 0.12 + Math.random() * 0.14;
+
+        if (kind === 'spark') {
+          const mat = new THREE.MeshBasicMaterial({
+            map: sparkTex(col.rgb),
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            side: THREE.DoubleSide,
+          });
+          mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+          size = 0.1 + Math.random() * 0.12;
+        } else if (kind === 'chip') {
+          const mat = new THREE.MeshBasicMaterial({
+            map: chipTex(col.rgb),
+            transparent: true,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+          });
+          mesh = new THREE.Mesh(chip, mat);
+          size = 0.16 + Math.random() * 0.1;
+        } else {
+          const mat = std({
+            color: col.hex,
+            emissive: col.hex,
+            emissiveIntensity: 0.55,
+            roughness: 0.35,
+            metalness: 0.15,
+            transparent: true,
+            opacity: 0.88,
+            side: THREE.DoubleSide,
+            envMapIntensity: 0.4,
+          });
+          mesh = new THREE.Mesh(shard, mat);
+        }
+
         mesh.visible = false;
+        mesh.renderOrder = 6;
         bookRoot.add(mesh);
+
         let hx = (Math.random() - 0.5) * 4.6;
         if (i % 5 === 0) hx += 2.8 * Math.sign(hx || 1);
         leaves.items.push({
           mesh,
+          kind,
           hx,
           hy: (Math.random() - 0.5) * 3.2,
           hz: -0.5 + Math.random() * 1.5,
-          sp: 0.25 + Math.random() * 0.5,
+          sp: 0.28 + Math.random() * 0.55,
           ph: Math.random() * 6.28,
-          rv: new THREE.Vector3((Math.random() - 0.5) * 0.8, (Math.random() - 0.5) * 0.8, (Math.random() - 0.5) * 0.8),
+          rv: new THREE.Vector3(
+            (Math.random() - 0.5) * 1.1,
+            (Math.random() - 0.5) * 1.1,
+            (Math.random() - 0.5) * 1.4,
+          ),
           kick: new THREE.Vector3(),
-          size: 0.14 + Math.random() * 0.16,
+          size,
           s: new Spring(0, 60, 10),
         });
       }
@@ -1790,62 +1905,59 @@ export function BooksShowcase({
           <h1 className={`m-0 text-[var(--bs-pink)] text-[clamp(52px,5.6cqw,92px)] font-extrabold leading-[0.98] tracking-[-0.015em] @max-[760px]:text-[clamp(36px,9.5cqw,54px)] ${dpChild(50)}`}>
             {selectedCfg?.title}
           </h1>
-          <p className={`mt-[26px] max-w-[54ch] text-[var(--bs-lav)] text-[clamp(16px,1.25cqw,19px)] leading-[1.65] @max-[760px]:mt-4 @max-[760px]:line-clamp-4 @max-[760px]:text-[15px] ${dpChild(130)}`}>
+          {selectedCfg?.author ? (
+            <p className={`mt-3 font-mono text-[11px] uppercase tracking-[0.28em] text-[var(--bs-cream)]/70 @max-[760px]:mt-2 ${dpChild(50)}`}>
+              {selectedCfg.author}
+            </p>
+          ) : null}
+          <p className={`mt-[22px] max-w-[54ch] text-[var(--bs-lav)] text-[clamp(16px,1.25cqw,19px)] leading-[1.65] @max-[760px]:mt-4 @max-[760px]:line-clamp-4 @max-[760px]:text-[15px] ${dpChild(130)}`}>
             {selectedCfg?.desc}
           </p>
-          <div className={`mt-[34px] flex items-center gap-[18px] @max-[760px]:mt-[18px] ${dpChild(210)}`}>
-            <div className="flex gap-[5px]">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <svg
-                  key={i}
-                  viewBox="0 0 24 24"
-                  className={`h-[25px] w-[25px] fill-[var(--bs-pink)] ${i < (selectedCfg?.stars ?? 0) ? '' : 'opacity-25'}`}
-                >
-                  <path d="M12 2.6l2.8 6 6.6.6-5 4.4 1.5 6.5L12 16.7 6.1 20.1l1.5-6.5-5-4.4 6.6-.6z" />
-                </svg>
-              ))}
+          <div className={`mt-[34px] flex flex-wrap items-center gap-x-[18px] gap-y-2 @max-[760px]:mt-[18px] ${dpChild(210)}`}>
+            <div className="font-mono text-[12px] uppercase tracking-[0.22em] text-[var(--bs-pink)]">
+              {selectedCfg?.badge ?? 'Archive'}
             </div>
-            <div className="h-6 w-px bg-[var(--bs-lav)]/[0.28]" />
-            <div className="text-[19px] italic text-[#98a4d6]">Goodreads</div>
-            <div className="ml-auto text-[19px] italic text-[#98a4d6]">{selectedCfg?.year}</div>
+            <div className="h-5 w-px bg-[var(--bs-lav)]/[0.28]" />
+            <div className="text-[15px] text-[#98a4d6]">
+              {selectedCfg?.meta ?? selectedCfg?.author}
+            </div>
+            {selectedCfg?.year ? (
+              <div className="ml-auto font-mono text-[13px] uppercase tracking-[0.18em] text-[#98a4d6]">
+                {selectedCfg.year}
+              </div>
+            ) : null}
           </div>
           <div className={`mt-[26px] border-t border-[var(--bs-lav)]/[0.18] @max-[760px]:mt-4 ${dpChild(270)}`} />
           <div
             className={`pointer-events-auto mt-8 inline-flex items-center gap-[10px] rounded-full bg-[#1a2140] p-[10px] shadow-[0_24px_60px_rgba(0,0,0,0.45)] @max-[760px]:mt-[18px] @max-[760px]:flex-wrap @max-[760px]:rounded-[28px] ${dpChild(330)}`}
           >
-            <button className="inline-flex h-[54px] items-center gap-[10px] rounded-full bg-[var(--bs-cream)] px-[26px] text-[16.5px] font-semibold text-[var(--bs-navy)] transition-[transform,filter] duration-[220ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.04] hover:brightness-105 @max-[760px]:h-12 @max-[760px]:px-5 @max-[760px]:text-[15px]">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} className="h-5 w-5">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3 12h18M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18" />
-              </svg>
-              <span>English</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (selectedCfg?.href) router.push(selectedCfg.href);
-              }}
-              className="inline-flex h-[54px] items-center gap-[10px] rounded-full bg-[var(--bs-peri)] px-[26px] text-[16.5px] font-semibold text-[#10152c] transition-[transform,filter] duration-[220ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.04] hover:brightness-105 @max-[760px]:h-12 @max-[760px]:px-5 @max-[760px]:text-[15px]"
-            >
-              Buy Now
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (selectedCfg?.secondaryHref) router.push(selectedCfg.secondaryHref);
-              }}
-              className="inline-flex h-[54px] items-center gap-[10px] rounded-full bg-[var(--bs-peri)] px-[26px] text-[16.5px] font-semibold text-[#10152c] transition-[transform,filter] duration-[220ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.04] hover:brightness-105 @max-[760px]:h-12 @max-[760px]:px-5 @max-[760px]:text-[15px]"
-            >
-              Buy Audiobook
-            </button>
-            <button
-              aria-label="Save"
-              className="inline-flex h-[54px] w-[54px] items-center justify-center gap-[10px] rounded-full bg-[#242c50] px-0 text-[var(--bs-lav)] transition-[transform,filter] duration-[220ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.04] hover:brightness-105"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} className="h-5 w-5">
-                <path d="M7 3h10v18l-5-4-5 4z" />
-              </svg>
-            </button>
+            {selectedCfg?.tertiaryHref && selectedCfg?.tertiaryLabel ? (
+              <button
+                type="button"
+                onClick={() => router.push(selectedCfg.tertiaryHref!)}
+                className="inline-flex h-[54px] items-center gap-[10px] rounded-full bg-[var(--bs-cream)] px-[26px] text-[16.5px] font-semibold text-[var(--bs-navy)] transition-[transform,filter] duration-[220ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.04] hover:brightness-105 @max-[760px]:h-12 @max-[760px]:px-5 @max-[760px]:text-[15px]"
+              >
+                {selectedCfg.tertiaryLabel}
+              </button>
+            ) : null}
+            {selectedCfg?.href && selectedCfg?.primaryLabel ? (
+              <button
+                type="button"
+                onClick={() => router.push(selectedCfg.href!)}
+                className="inline-flex h-[54px] items-center gap-[10px] rounded-full bg-[var(--bs-peri)] px-[26px] text-[16.5px] font-semibold text-[#10152c] transition-[transform,filter] duration-[220ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.04] hover:brightness-105 @max-[760px]:h-12 @max-[760px]:px-5 @max-[760px]:text-[15px]"
+              >
+                {selectedCfg.primaryLabel}
+              </button>
+            ) : null}
+            {selectedCfg?.secondaryHref && selectedCfg?.secondaryLabel ? (
+              <button
+                type="button"
+                onClick={() => router.push(selectedCfg.secondaryHref!)}
+                className="inline-flex h-[54px] items-center gap-[10px] rounded-full bg-[var(--bs-peri)]/85 px-[26px] text-[16.5px] font-semibold text-[#10152c] transition-[transform,filter] duration-[220ms] ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-[1.04] hover:brightness-105 @max-[760px]:h-12 @max-[760px]:px-5 @max-[760px]:text-[15px]"
+              >
+                {selectedCfg.secondaryLabel}
+              </button>
+            ) : null}
           </div>
         </div>
       )}

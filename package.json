@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "fetch:wiki": "node scripts/fetch-wiki-media.mjs"
+    "fetch:wiki": "node scripts/fetch-wiki-media.mjs",
+    "fetch:roster": "node scripts/fetch-roster.mjs && node scripts/polish-roster.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

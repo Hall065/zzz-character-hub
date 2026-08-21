@@ -1,0 +1,88 @@
+{
+  "character": "Corin Wickes",
+  "slug": "corin",
+  "wikiMedia": "https://zenless-zone-zero.fandom.com/wiki/Corin_Wickes/Media",
+  "fetchedAt": "2026-08-21T18:28:22.858Z",
+  "files": [
+    {
+      "local": "portrait.png",
+      "wikiTitle": "File:Agent Corin Wickes Portrait.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/c/cf/Agent_Corin_Wickes_Portrait.png/revision/latest?cb=20240706234305",
+      "width": 1344,
+      "height": 1752,
+      "mime": "image/png"
+    },
+    {
+      "local": "icon.png",
+      "wikiTitle": "File:Agent Corin Wickes Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e4/Agent_Corin_Wickes_Icon.png/revision/latest?cb=20241226184132",
+      "width": 283,
+      "height": 307,
+      "mime": "image/png"
+    },
+    {
+      "local": "circle-icon.png",
+      "wikiTitle": "File:Agent Corin Wickes Circle Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/2/2c/Agent_Corin_Wickes_Circle_Icon.png/revision/latest?cb=20250608102436",
+      "width": 142,
+      "height": 142,
+      "mime": "image/png"
+    },
+    {
+      "local": "introduction.png",
+      "wikiTitle": "File:Agent Corin Wickes Introduction.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e0/Agent_Corin_Wickes_Introduction.png/revision/latest?cb=20220715045812",
+      "width": 1440,
+      "height": 1920,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game.png",
+      "wikiTitle": "File:Agent Corin Wickes In-Game.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/8/8f/Agent_Corin_Wickes_In-Game.png/revision/latest?cb=20250427190515",
+      "width": 709,
+      "height": 1259,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game-city.png",
+      "wikiTitle": "File:Agent Corin Wickes In-Game City.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/1/12/Agent_Corin_Wickes_In-Game_City.png/revision/latest?cb=20251230152539",
+      "width": 585,
+      "height": 1040,
+      "mime": "image/png"
+    },
+    {
+      "local": "hoyolab-announcement.png",
+      "wikiTitle": "File:Agent Corin Wickes HoYoLAB Announcement.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/0/0f/Agent_Corin_Wickes_HoYoLAB_Announcement.png/revision/latest?cb=20220727143234",
+      "width": 1280,
+      "height": 720,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2026.png",
+      "wikiTitle": "File:Corin Wickes Birthday 2026 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/b/bb/Corin_Wickes_Birthday_2026_Artwork.png/revision/latest?cb=20260603041957",
+      "width": 2286,
+      "height": 3536,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2025.png",
+      "wikiTitle": "File:Alexandrina Sebastiane Birthday 2025 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/de/Alexandrina_Sebastiane_Birthday_2025_Artwork.png/revision/latest?cb=20250923050302",
+      "width": 1440,
+      "height": 1920,
+      "mime": "image/png"
+    },
+    {
+      "local": "ridu-closeup.png",
+      "wikiTitle": "File:Ridu Close-Ups Corin Wickes.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/9c/Ridu_Close-Ups_Corin_Wickes.png/revision/latest?cb=20240530062922",
+      "width": 2048,
+      "height": 1152,
+      "mime": "image/png"
+    }
+  ]
+}

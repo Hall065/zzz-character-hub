@@ -292,10 +292,11 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
   const cinema = active ?? lastActiveRef.current;
 
   const plates = useMemo(() => {
+    const slugBase = `/agents/${agent.slug}/mindscape`;
     const defaults = {
-      default: "/agents/anby/mindscape/default.png",
-      partial: "/agents/anby/mindscape/partial.png",
-      full: "/agents/anby/mindscape/full.png",
+      default: agent.media?.mindscapeDisc ?? `${slugBase}/default.png`,
+      partial: `${slugBase}/partial.png`,
+      full: `${slugBase}/full.png`,
     };
     for (const m of mindscapes) {
       const src = m.background ?? m.image;
@@ -305,7 +306,7 @@ export function AgentMindscapes({ agent }: { agent: Agent }) {
       if (src.includes("full")) defaults.full = src;
     }
     return defaults;
-  }, [mindscapes]);
+  }, [mindscapes, agent.slug, agent.media?.mindscapeDisc]);
 
   const selected = activeLevel != null;
   /** Progressive tricut driven by selected mindscape (0 on orbit). */

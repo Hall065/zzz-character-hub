@@ -1,0 +1,80 @@
+{
+  "character": "Ben Bigger",
+  "slug": "ben",
+  "wikiMedia": "https://zenless-zone-zero.fandom.com/wiki/Ben_Bigger/Media",
+  "fetchedAt": "2026-08-21T18:17:06.197Z",
+  "files": [
+    {
+      "local": "portrait.png",
+      "wikiTitle": "File:Agent Ben Bigger Portrait.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/3/35/Agent_Ben_Bigger_Portrait.png/revision/latest?cb=20240707004233",
+      "width": 1716,
+      "height": 2268,
+      "mime": "image/png"
+    },
+    {
+      "local": "icon.png",
+      "wikiTitle": "File:Agent Ben Bigger Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/b/ba/Agent_Ben_Bigger_Icon.png/revision/latest?cb=20241226185231",
+      "width": 283,
+      "height": 307,
+      "mime": "image/png"
+    },
+    {
+      "local": "circle-icon.png",
+      "wikiTitle": "File:Agent Ben Bigger Circle Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/f0/Agent_Ben_Bigger_Circle_Icon.png/revision/latest?cb=20250608103319",
+      "width": 142,
+      "height": 142,
+      "mime": "image/png"
+    },
+    {
+      "local": "introduction.png",
+      "wikiTitle": "File:Agent Ben Introduction.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/b/b1/Agent_Ben_Introduction.png/revision/latest?cb=20221105033500",
+      "width": 1440,
+      "height": 1920,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game.png",
+      "wikiTitle": "File:Agent Ben Bigger In-Game.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/3/3c/Agent_Ben_Bigger_In-Game.png/revision/latest?cb=20250427191915",
+      "width": 884,
+      "height": 1256,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game-city.png",
+      "wikiTitle": "File:Agent Ben Bigger In-Game City.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/fb/Agent_Ben_Bigger_In-Game_City.png/revision/latest?cb=20251230152513",
+      "width": 1032,
+      "height": 1032,
+      "mime": "image/png"
+    },
+    {
+      "local": "hoyolab-announcement.png",
+      "wikiTitle": "File:Agent Ben HoYoLAB Announcement.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/5f/Agent_Ben_HoYoLAB_Announcement.png/revision/latest?cb=20221105033546",
+      "width": 1280,
+      "height": 720,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2025.png",
+      "wikiTitle": "File:Ben Bigger Birthday 2025 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/fe/Ben_Bigger_Birthday_2025_Artwork.png/revision/latest?cb=20251223042423",
+      "width": 1232,
+      "height": 1643,
+      "mime": "image/png"
+    },
+    {
+      "local": "ridu-closeup.png",
+      "wikiTitle": "File:Ridu Close-Ups Ben Bigger.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/8/84/Ridu_Close-Ups_Ben_Bigger.png/revision/latest?cb=20240824160423",
+      "width": 1778,
+      "height": 1000,
+      "mime": "image/png"
+    }
+  ]
+}

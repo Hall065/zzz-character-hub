@@ -1,0 +1,80 @@
+{
+  "character": "Grace Howard",
+  "slug": "grace",
+  "wikiMedia": "https://zenless-zone-zero.fandom.com/wiki/Grace_Howard/Media",
+  "fetchedAt": "2026-08-21T18:43:33.526Z",
+  "files": [
+    {
+      "local": "portrait.png",
+      "wikiTitle": "File:Agent Grace Howard Portrait.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/9a/Agent_Grace_Howard_Portrait.png/revision/latest?cb=20240707002436",
+      "width": 780,
+      "height": 2008,
+      "mime": "image/png"
+    },
+    {
+      "local": "icon.png",
+      "wikiTitle": "File:Agent Grace Howard Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e6/Agent_Grace_Howard_Icon.png/revision/latest?cb=20251125002307",
+      "width": 283,
+      "height": 307,
+      "mime": "image/png"
+    },
+    {
+      "local": "circle-icon.png",
+      "wikiTitle": "File:Agent Grace Howard Circle Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/fe/Agent_Grace_Howard_Circle_Icon.png/revision/latest?cb=20250608103629",
+      "width": 142,
+      "height": 142,
+      "mime": "image/png"
+    },
+    {
+      "local": "introduction.png",
+      "wikiTitle": "File:Agent Grace Howard Introduction.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e2/Agent_Grace_Howard_Introduction.png/revision/latest?cb=20231105054159",
+      "width": 1000,
+      "height": 1000,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game.png",
+      "wikiTitle": "File:Agent Grace Howard In-Game.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/d9/Agent_Grace_Howard_In-Game.png/revision/latest?cb=20250427190049",
+      "width": 357,
+      "height": 634,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game-city.png",
+      "wikiTitle": "File:Agent Grace Howard In-Game City.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/7/79/Agent_Grace_Howard_In-Game_City.png/revision/latest?cb=20250325111627",
+      "width": 401,
+      "height": 714,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2026.png",
+      "wikiTitle": "File:Grace Howard Birthday 2026 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/f3/Grace_Howard_Birthday_2026_Artwork.png/revision/latest?cb=20260414101239",
+      "width": 1324,
+      "height": 2048,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2025.png",
+      "wikiTitle": "File:Ben Bigger Birthday 2025 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/fe/Ben_Bigger_Birthday_2025_Artwork.png/revision/latest?cb=20251223042423",
+      "width": 1232,
+      "height": 1643,
+      "mime": "image/png"
+    },
+    {
+      "local": "ridu-closeup.png",
+      "wikiTitle": "File:Ridu Close-Ups Grace Howard.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/0/08/Ridu_Close-Ups_Grace_Howard.png/revision/latest?cb=20231222070759",
+      "width": 1778,
+      "height": 1000,
+      "mime": "image/png"
+    }
+  ]
+}

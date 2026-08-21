@@ -3,7 +3,12 @@ export type Attribute =
   | "Fire"
   | "Electric"
   | "Physical"
-  | "Ether";
+  | "Ether"
+  | "Wind"
+  | "Frost"
+  | "Honed Edge"
+  | "Auric Ink"
+  | "Lumiflux";
 
 export type Specialty =
   | "Attack"
@@ -131,6 +136,8 @@ export type AgentMedia = {
   combat?: string;
   city?: string;
   introduction?: string;
+  /** Selection Menu idle GIF — used on roster card hover. */
+  selectionMenu?: string;
   /** Full-bleed hero backdrop (photo / GIF). Prefer video when available. */
   heroBackground?: string;
   /** Looping MP4/WebM for the hero backdrop (sharper than tiny Signal Search GIFs). */

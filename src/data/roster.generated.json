@@ -1,0 +1,1664 @@
+[
+  {
+    "slug": "alexandrina-sebastiane",
+    "codename": "Rina",
+    "fullName": "Alexandrina Sebastiane",
+    "number": "01",
+    "faction": "Victoria Housekeeping Co.",
+    "rank": "S",
+    "attribute": "Electric",
+    "specialty": "Support",
+    "tagline": "",
+    "theme": {
+      "primary": "#b6ff4a",
+      "secondary": "#d6ff3d",
+      "background": "#070e08",
+      "accent": "#d6ff3d",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/alexandrina-sebastiane/introduction.png",
+      "selectionMenu": "/agents/alexandrina-sebastiane/selection-menu.gif",
+      "icon": "/agents/alexandrina-sebastiane/icon.png",
+      "birthday": "/agents/alexandrina-sebastiane/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "alice-thymefield",
+    "codename": "Alice",
+    "fullName": "Alice Thymefield",
+    "number": "02",
+    "faction": "Spook Shack",
+    "rank": "S",
+    "attribute": "Physical",
+    "specialty": "Anomaly",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b9d",
+      "secondary": "#ffb020",
+      "background": "#14070c",
+      "accent": "#ffb020",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/alice-thymefield/selection-menu.gif",
+      "icon": "/agents/alice-thymefield/icon.png",
+      "introduction": "/agents/alice-thymefield/cover.png",
+      "birthday": "/agents/alice-thymefield/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-08-06"
+  },
+  {
+    "slug": "anby-demara",
+    "codename": "Anby",
+    "fullName": "Anby Demara",
+    "number": "03",
+    "faction": "Cunning Hares",
+    "rank": "A",
+    "attribute": "Electric",
+    "specialty": "Stun",
+    "tagline": "",
+    "theme": {
+      "primary": "#b6ff4a",
+      "secondary": "#d6ff3d",
+      "background": "#070e08",
+      "accent": "#d6ff3d",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/anby/introduction.png",
+      "selectionMenu": "/agents/anby/selection-menu.gif",
+      "icon": "/agents/anby-demara/icon.png",
+      "birthday": "/agents/anby-demara/birthday.png"
+    },
+    "hasDossier": true,
+    "dossierSlug": "anby",
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "anton-ivanov",
+    "codename": "Anton",
+    "fullName": "Anton Ivanov",
+    "number": "04",
+    "faction": "Belobog Heavy Industries",
+    "rank": "A",
+    "attribute": "Electric",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#b6ff4a",
+      "secondary": "#d6ff3d",
+      "background": "#070e08",
+      "accent": "#d6ff3d",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/anton-ivanov/introduction.png",
+      "selectionMenu": "/agents/anton-ivanov/selection-menu.gif",
+      "icon": "/agents/anton-ivanov/icon.png",
+      "birthday": "/agents/anton-ivanov/birthday.png"
+    },
+    "hasDossier": true,
+    "dossierSlug": "anton",
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "aria",
+    "codename": "Aria",
+    "fullName": "Aria",
+    "number": "05",
+    "faction": "Angels of Delusion",
+    "rank": "S",
+    "attribute": "Ether",
+    "specialty": "Anomaly",
+    "tagline": "",
+    "theme": {
+      "primary": "#c084fc",
+      "secondary": "#e9d5ff",
+      "background": "#0c0614",
+      "accent": "#e9d5ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "icon": "/agents/aria/icon.png",
+      "introduction": "/agents/aria/cover.png",
+      "birthday": "/agents/aria/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2026-03-04"
+  },
+  {
+    "slug": "asaba-harumasa",
+    "codename": "Harumasa",
+    "fullName": "Asaba Harumasa",
+    "number": "06",
+    "faction": "Hollow Special Operations Section 6",
+    "rank": "S",
+    "attribute": "Electric",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#b6ff4a",
+      "secondary": "#d6ff3d",
+      "background": "#070e08",
+      "accent": "#d6ff3d",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/asaba-harumasa/selection-menu.gif",
+      "icon": "/agents/asaba-harumasa/icon.png",
+      "introduction": "/agents/asaba-harumasa/cover.png",
+      "birthday": "/agents/asaba-harumasa/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-12-18"
+  },
+  {
+    "slug": "astra-yao",
+    "codename": "Astra",
+    "fullName": "Astra Yao",
+    "number": "07",
+    "faction": "Stars of Lyra",
+    "rank": "S",
+    "attribute": "Ether",
+    "specialty": "Support",
+    "tagline": "",
+    "theme": {
+      "primary": "#c084fc",
+      "secondary": "#e9d5ff",
+      "background": "#0c0614",
+      "accent": "#e9d5ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/astra-yao/selection-menu.gif",
+      "icon": "/agents/astra-yao/icon.png",
+      "introduction": "/agents/astra-yao/cover.png",
+      "birthday": "/agents/astra-yao/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-01-22"
+  },
+  {
+    "slug": "banyue",
+    "codename": "Banyue",
+    "fullName": "Banyue",
+    "number": "08",
+    "faction": "Krampus Compliance Authority",
+    "rank": "S",
+    "attribute": "Fire",
+    "specialty": "Rupture",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b3d",
+      "secondary": "#ffb347",
+      "background": "#140805",
+      "accent": "#ffb347",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/banyue/selection-menu.gif",
+      "icon": "/agents/banyue/icon.png",
+      "introduction": "/agents/banyue/cover.png",
+      "birthday": "/agents/banyue/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-12-17"
+  },
+  {
+    "slug": "ben-bigger",
+    "codename": "Ben",
+    "fullName": "Ben Bigger",
+    "number": "09",
+    "faction": "Belobog Heavy Industries",
+    "rank": "A",
+    "attribute": "Fire",
+    "specialty": "Defense",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b3d",
+      "secondary": "#ffb347",
+      "background": "#140805",
+      "accent": "#ffb347",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/ben-bigger/introduction.png",
+      "selectionMenu": "/agents/ben-bigger/selection-menu.gif",
+      "icon": "/agents/ben-bigger/icon.png",
+      "birthday": "/agents/ben-bigger/birthday.png"
+    },
+    "hasDossier": true,
+    "dossierSlug": "ben",
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "billy-kid",
+    "codename": "Billy",
+    "fullName": "Billy Kid",
+    "number": "10",
+    "faction": "Cunning Hares",
+    "rank": "A",
+    "attribute": "Physical",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b9d",
+      "secondary": "#ffb020",
+      "background": "#14070c",
+      "accent": "#ffb020",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/billy-kid/introduction.png",
+      "selectionMenu": "/agents/billy-kid/selection-menu.gif",
+      "icon": "/agents/billy-kid/icon.png",
+      "birthday": "/agents/billy-kid/birthday.png"
+    },
+    "hasDossier": true,
+    "dossierSlug": "billy",
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "burnice-white",
+    "codename": "Burnice",
+    "fullName": "Burnice White",
+    "number": "11",
+    "faction": "Sons of Calydon",
+    "rank": "S",
+    "attribute": "Fire",
+    "specialty": "Anomaly",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b3d",
+      "secondary": "#ffb347",
+      "background": "#140805",
+      "accent": "#ffb347",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/burnice-white/selection-menu.gif",
+      "icon": "/agents/burnice-white/icon.png",
+      "introduction": "/agents/burnice-white/cover.png",
+      "birthday": "/agents/burnice-white/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-10-16"
+  },
+  {
+    "slug": "caesar-king",
+    "codename": "Caesar",
+    "fullName": "Caesar King",
+    "number": "12",
+    "faction": "Sons of Calydon",
+    "rank": "S",
+    "attribute": "Physical",
+    "specialty": "Defense",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b9d",
+      "secondary": "#ffb020",
+      "background": "#14070c",
+      "accent": "#ffb020",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/caesar-king/selection-menu.gif",
+      "icon": "/agents/caesar-king/icon.png",
+      "introduction": "/agents/caesar-king/cover.png",
+      "birthday": "/agents/caesar-king/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-09-25"
+  },
+  {
+    "slug": "cissia",
+    "codename": "Cissia",
+    "fullName": "Cissia",
+    "number": "13",
+    "faction": "Metropolitan Order Division",
+    "rank": "S",
+    "attribute": "Electric",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#b6ff4a",
+      "secondary": "#d6ff3d",
+      "background": "#070e08",
+      "accent": "#d6ff3d",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "icon": "/agents/cissia/icon.png",
+      "introduction": "/agents/cissia/cover.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2026-04-15"
+  },
+  {
+    "slug": "corin-wickes",
+    "codename": "Corin",
+    "fullName": "Corin Wickes",
+    "number": "14",
+    "faction": "Victoria Housekeeping Co.",
+    "rank": "A",
+    "attribute": "Physical",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b9d",
+      "secondary": "#ffb020",
+      "background": "#14070c",
+      "accent": "#ffb020",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/corin-wickes/introduction.png",
+      "selectionMenu": "/agents/corin-wickes/selection-menu.gif",
+      "icon": "/agents/corin-wickes/icon.png",
+      "birthday": "/agents/corin-wickes/birthday.png"
+    },
+    "hasDossier": true,
+    "dossierSlug": "corin",
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "dialyn",
+    "codename": "Dialyn",
+    "fullName": "Dialyn",
+    "number": "15",
+    "faction": "Krampus Compliance Authority",
+    "rank": "S",
+    "attribute": "Physical",
+    "specialty": "Stun",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b9d",
+      "secondary": "#ffb020",
+      "background": "#14070c",
+      "accent": "#ffb020",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/dialyn/selection-menu.gif",
+      "icon": "/agents/dialyn/icon.png",
+      "introduction": "/agents/dialyn/cover.png",
+      "birthday": "/agents/dialyn/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-11-26"
+  },
+  {
+    "slug": "ellen-joe",
+    "codename": "Ellen",
+    "fullName": "Ellen Joe",
+    "number": "16",
+    "faction": "Victoria Housekeeping Co.",
+    "rank": "S",
+    "attribute": "Ice",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#7ec8ff",
+      "secondary": "#b8e0ff",
+      "background": "#061018",
+      "accent": "#b8e0ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/ellen-joe/selection-menu.gif",
+      "icon": "/agents/ellen-joe/icon.png",
+      "introduction": "/agents/ellen/portrait.png",
+      "birthday": "/agents/ellen-joe/birthday.png"
+    },
+    "hasDossier": true,
+    "dossierSlug": "ellen",
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "evelyn-chevalier",
+    "codename": "Evelyn",
+    "fullName": "Evelyn Chevalier",
+    "number": "17",
+    "faction": "Stars of Lyra",
+    "rank": "S",
+    "attribute": "Fire",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b3d",
+      "secondary": "#ffb347",
+      "background": "#140805",
+      "accent": "#ffb347",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/evelyn-chevalier/selection-menu.gif",
+      "icon": "/agents/evelyn-chevalier/icon.png",
+      "introduction": "/agents/evelyn-chevalier/cover.png",
+      "birthday": "/agents/evelyn-chevalier/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-02-12"
+  },
+  {
+    "slug": "grace-howard",
+    "codename": "Grace",
+    "fullName": "Grace Howard",
+    "number": "18",
+    "faction": "Belobog Heavy Industries",
+    "rank": "S",
+    "attribute": "Electric",
+    "specialty": "Anomaly",
+    "tagline": "",
+    "theme": {
+      "primary": "#b6ff4a",
+      "secondary": "#d6ff3d",
+      "background": "#070e08",
+      "accent": "#d6ff3d",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/grace-howard/introduction.png",
+      "selectionMenu": "/agents/grace-howard/selection-menu.gif",
+      "icon": "/agents/grace-howard/icon.png",
+      "birthday": "/agents/grace-howard/birthday.png"
+    },
+    "hasDossier": true,
+    "dossierSlug": "grace",
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "hoshimi-miyabi",
+    "codename": "Miyabi",
+    "fullName": "Hoshimi Miyabi",
+    "number": "19",
+    "faction": "Hollow Special Operations Section 6",
+    "rank": "S",
+    "attribute": "Frost",
+    "specialty": "Anomaly",
+    "tagline": "",
+    "theme": {
+      "primary": "#a5f3fc",
+      "secondary": "#cffafe",
+      "background": "#051016",
+      "accent": "#cffafe",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/miyabi/introduction.png",
+      "selectionMenu": "/agents/hoshimi-miyabi/selection-menu.gif",
+      "icon": "/agents/hoshimi-miyabi/icon.png",
+      "birthday": "/agents/hoshimi-miyabi/birthday.png"
+    },
+    "hasDossier": true,
+    "dossierSlug": "miyabi",
+    "releaseDate": "2024-12-18"
+  },
+  {
+    "slug": "hugo-vlad",
+    "codename": "Hugo",
+    "fullName": "Hugo Vlad",
+    "number": "20",
+    "faction": "Mockingbird",
+    "rank": "S",
+    "attribute": "Ice",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#7ec8ff",
+      "secondary": "#b8e0ff",
+      "background": "#061018",
+      "accent": "#b8e0ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/hugo-vlad/selection-menu.gif",
+      "icon": "/agents/hugo-vlad/icon.png",
+      "introduction": "/agents/hugo-vlad/cover.png",
+      "birthday": "/agents/hugo-vlad/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-05-14"
+  },
+  {
+    "slug": "jane-doe",
+    "codename": "Jane",
+    "fullName": "Jane Doe",
+    "number": "21",
+    "faction": "Criminal Investigation Special Response Team (Jane Doe)",
+    "rank": "S",
+    "attribute": "Physical",
+    "specialty": "Anomaly",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b9d",
+      "secondary": "#ffb020",
+      "background": "#14070c",
+      "accent": "#ffb020",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/jane-doe/selection-menu.gif",
+      "icon": "/agents/jane-doe/icon.png",
+      "introduction": "/agents/jane/portrait.png",
+      "birthday": "/agents/jane-doe/birthday.png"
+    },
+    "hasDossier": true,
+    "dossierSlug": "jane",
+    "releaseDate": "2024-09-04"
+  },
+  {
+    "slug": "ju-fufu",
+    "codename": "Ju Fufu",
+    "fullName": "Ju Fufu",
+    "number": "22",
+    "faction": "Yunkui Summit",
+    "rank": "S",
+    "attribute": "Fire",
+    "specialty": "Stun",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b3d",
+      "secondary": "#ffb347",
+      "background": "#140805",
+      "accent": "#ffb347",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/ju-fufu/selection-menu.gif",
+      "icon": "/agents/ju-fufu/icon.png",
+      "introduction": "/agents/ju-fufu/cover.png",
+      "birthday": "/agents/ju-fufu/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-06-25"
+  },
+  {
+    "slug": "koleda-belobog",
+    "codename": "Koleda",
+    "fullName": "Koleda Belobog",
+    "number": "23",
+    "faction": "Belobog Heavy Industries",
+    "rank": "S",
+    "attribute": "Fire",
+    "specialty": "Stun",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b3d",
+      "secondary": "#ffb347",
+      "background": "#140805",
+      "accent": "#ffb347",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/koleda-belobog/introduction.png",
+      "selectionMenu": "/agents/koleda-belobog/selection-menu.gif",
+      "icon": "/agents/koleda-belobog/icon.png",
+      "birthday": "/agents/koleda-belobog/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "komano-manato",
+    "codename": "Manato",
+    "fullName": "Komano Manato",
+    "number": "24",
+    "faction": "Spook Shack",
+    "rank": "A",
+    "attribute": "Fire",
+    "specialty": "Rupture",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b3d",
+      "secondary": "#ffb347",
+      "background": "#140805",
+      "accent": "#ffb347",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/komano-manato/selection-menu.gif",
+      "icon": "/agents/komano-manato/icon.png",
+      "introduction": "/agents/komano-manato/cover.png",
+      "birthday": "/agents/komano-manato/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-10-15"
+  },
+  {
+    "slug": "lighter",
+    "codename": "Lighter",
+    "fullName": "Lighter",
+    "number": "25",
+    "faction": "Sons of Calydon",
+    "rank": "S",
+    "attribute": "Fire",
+    "specialty": "Stun",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b3d",
+      "secondary": "#ffb347",
+      "background": "#140805",
+      "accent": "#ffb347",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/lighter/selection-menu.gif",
+      "icon": "/agents/lighter/icon.png",
+      "introduction": "/agents/lighter/cover.png",
+      "birthday": "/agents/lighter/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-11-27"
+  },
+  {
+    "slug": "lucia-elowen",
+    "codename": "Lucia",
+    "fullName": "Lucia Elowen",
+    "number": "26",
+    "faction": "Spook Shack",
+    "rank": "S",
+    "attribute": "Ether",
+    "specialty": "Support",
+    "tagline": "",
+    "theme": {
+      "primary": "#c084fc",
+      "secondary": "#e9d5ff",
+      "background": "#0c0614",
+      "accent": "#e9d5ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/lucia-elowen/selection-menu.gif",
+      "icon": "/agents/lucia-elowen/icon.png",
+      "introduction": "/agents/lucia-elowen/cover.png",
+      "birthday": "/agents/lucia-elowen/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-10-15"
+  },
+  {
+    "slug": "luciana-de-montefio",
+    "codename": "Lucy",
+    "fullName": "Luciana de Montefio",
+    "number": "27",
+    "faction": "Sons of Calydon",
+    "rank": "A",
+    "attribute": "Fire",
+    "specialty": "Support",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b3d",
+      "secondary": "#ffb347",
+      "background": "#140805",
+      "accent": "#ffb347",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/luciana-de-montefio/selection-menu.gif",
+      "icon": "/agents/luciana-de-montefio/icon.png",
+      "introduction": "/agents/luciana-de-montefio/cover.png",
+      "birthday": "/agents/luciana-de-montefio/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "nangong-yu",
+    "codename": "Nangong",
+    "fullName": "Nangong Yu",
+    "number": "28",
+    "faction": "Angels of Delusion",
+    "rank": "S",
+    "attribute": "Ether",
+    "specialty": "Stun",
+    "tagline": "",
+    "theme": {
+      "primary": "#c084fc",
+      "secondary": "#e9d5ff",
+      "background": "#0c0614",
+      "accent": "#e9d5ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "icon": "/agents/nangong-yu/icon.png",
+      "introduction": "/agents/nangong-yu/cover.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2026-03-24"
+  },
+  {
+    "slug": "nekomiya-mana",
+    "codename": "Nekomata",
+    "fullName": "Nekomiya Mana",
+    "number": "29",
+    "faction": "Cunning Hares",
+    "rank": "S",
+    "attribute": "Physical",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b9d",
+      "secondary": "#ffb020",
+      "background": "#14070c",
+      "accent": "#ffb020",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/nekomiya-mana/introduction.png",
+      "selectionMenu": "/agents/nekomiya-mana/selection-menu.gif",
+      "icon": "/agents/nekomiya-mana/icon.png",
+      "birthday": "/agents/nekomiya-mana/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "nicole-demara",
+    "codename": "Nicole",
+    "fullName": "Nicole Demara",
+    "number": "30",
+    "faction": "Cunning Hares",
+    "rank": "A",
+    "attribute": "Ether",
+    "specialty": "Support",
+    "tagline": "",
+    "theme": {
+      "primary": "#c084fc",
+      "secondary": "#e9d5ff",
+      "background": "#0c0614",
+      "accent": "#e9d5ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/nicole-demara/introduction.png",
+      "selectionMenu": "/agents/nicole-demara/selection-menu.gif",
+      "icon": "/agents/nicole-demara/icon.png",
+      "birthday": "/agents/nicole-demara/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "norma-hollowell",
+    "codename": "Norma",
+    "fullName": "Norma Hollowell",
+    "number": "31",
+    "faction": "External Strategy Department",
+    "rank": "S",
+    "attribute": "Fire",
+    "specialty": "Stun",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b3d",
+      "secondary": "#ffb347",
+      "background": "#140805",
+      "accent": "#ffb347",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "icon": "/agents/norma-hollowell/icon.png",
+      "introduction": "/agents/norma-hollowell/cover.png",
+      "birthday": "/agents/norma-hollowell/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2026-07-08"
+  },
+  {
+    "slug": "orphie-magnusson-and-magus",
+    "codename": "Orphie & Magus",
+    "fullName": "Orphie Magnusson & Magus",
+    "number": "32",
+    "faction": "Obol Squad",
+    "rank": "S",
+    "attribute": "Fire",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b3d",
+      "secondary": "#ffb347",
+      "background": "#140805",
+      "accent": "#ffb347",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/orphie-magnusson-and-magus/selection-menu.gif",
+      "icon": "/agents/orphie-magnusson-and-magus/icon.png",
+      "introduction": "/agents/orphie-magnusson-and-magus/cover.png",
+      "birthday": "/agents/orphie-magnusson-and-magus/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-09-24"
+  },
+  {
+    "slug": "pan-yinhu",
+    "codename": "Pan Yinhu",
+    "fullName": "Pan Yinhu",
+    "number": "33",
+    "faction": "Yunkui Summit",
+    "rank": "A",
+    "attribute": "Physical",
+    "specialty": "Defense",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b9d",
+      "secondary": "#ffb020",
+      "background": "#14070c",
+      "accent": "#ffb020",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/pan-yinhu/selection-menu.gif",
+      "icon": "/agents/pan-yinhu/icon.png",
+      "introduction": "/agents/pan-yinhu/cover.png",
+      "birthday": "/agents/pan-yinhu/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-06-06"
+  },
+  {
+    "slug": "piper-wheel",
+    "codename": "Piper",
+    "fullName": "Piper Wheel",
+    "number": "34",
+    "faction": "Sons of Calydon",
+    "rank": "A",
+    "attribute": "Physical",
+    "specialty": "Anomaly",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b9d",
+      "secondary": "#ffb020",
+      "background": "#14070c",
+      "accent": "#ffb020",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/piper-wheel/selection-menu.gif",
+      "icon": "/agents/piper-wheel/icon.png",
+      "introduction": "/agents/piper-wheel/cover.png",
+      "birthday": "/agents/piper-wheel/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "promeia",
+    "codename": "Promeia",
+    "fullName": "Promeia",
+    "number": "35",
+    "faction": "Krampus Compliance Authority",
+    "rank": "S",
+    "attribute": "Ice",
+    "specialty": "Anomaly",
+    "tagline": "",
+    "theme": {
+      "primary": "#7ec8ff",
+      "secondary": "#b8e0ff",
+      "background": "#061018",
+      "accent": "#b8e0ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "icon": "/agents/promeia/icon.png",
+      "introduction": "/agents/promeia/cover.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2026-05-06"
+  },
+  {
+    "slug": "pulchra-fellini",
+    "codename": "Pulchra",
+    "fullName": "Pulchra Fellini",
+    "number": "36",
+    "faction": "Sons of Calydon",
+    "rank": "A",
+    "attribute": "Physical",
+    "specialty": "Stun",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b9d",
+      "secondary": "#ffb020",
+      "background": "#14070c",
+      "accent": "#ffb020",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/pulchra-fellini/selection-menu.gif",
+      "icon": "/agents/pulchra-fellini/icon.png",
+      "introduction": "/agents/pulchra-fellini/cover.png",
+      "birthday": "/agents/pulchra-fellini/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-03-12"
+  },
+  {
+    "slug": "pyrois",
+    "codename": "Pyrois",
+    "fullName": "Pyrois",
+    "number": "37",
+    "faction": "Phaethon",
+    "rank": "A",
+    "attribute": "Ether",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#c084fc",
+      "secondary": "#e9d5ff",
+      "background": "#0c0614",
+      "accent": "#e9d5ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "icon": "/agents/pyrois/icon.png",
+      "introduction": "/agents/pyrois/cover.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2026-06-17"
+  },
+  {
+    "slug": "qingyi",
+    "codename": "Qingyi",
+    "fullName": "Qingyi",
+    "number": "38",
+    "faction": "Criminal Investigation Special Response Team",
+    "rank": "S",
+    "attribute": "Electric",
+    "specialty": "Stun",
+    "tagline": "",
+    "theme": {
+      "primary": "#b6ff4a",
+      "secondary": "#d6ff3d",
+      "background": "#070e08",
+      "accent": "#d6ff3d",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/qingyi/selection-menu.gif",
+      "icon": "/agents/qingyi/icon.png",
+      "introduction": "/agents/qingyi/cover.png",
+      "birthday": "/agents/qingyi/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-08-14"
+  },
+  {
+    "slug": "remielle-dan",
+    "codename": "Remielle",
+    "fullName": "Remielle Dan",
+    "number": "39",
+    "faction": "Covenant of Dayat",
+    "rank": "S",
+    "attribute": "Lumiflux",
+    "specialty": "Anomaly",
+    "tagline": "",
+    "theme": {
+      "primary": "#f9a8d4",
+      "secondary": "#fbcfe8",
+      "background": "#120814",
+      "accent": "#fbcfe8",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "icon": "/agents/remielle-dan/icon.png",
+      "introduction": "/agents/remielle-dan/cover.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2026-07-29"
+  },
+  {
+    "slug": "seed",
+    "codename": "Seed",
+    "fullName": "Seed",
+    "number": "40",
+    "faction": "Obol Squad",
+    "rank": "S",
+    "attribute": "Electric",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#b6ff4a",
+      "secondary": "#d6ff3d",
+      "background": "#070e08",
+      "accent": "#d6ff3d",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/seed/introduction.png",
+      "selectionMenu": "/agents/seed/selection-menu.gif",
+      "icon": "/agents/seed/icon.png",
+      "birthday": "/agents/seed/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-09-04 10:00:00 GMT+8"
+  },
+  {
+    "slug": "seth-lowell",
+    "codename": "Seth",
+    "fullName": "Seth Lowell",
+    "number": "41",
+    "faction": "Criminal Investigation Special Response Team",
+    "rank": "A",
+    "attribute": "Electric",
+    "specialty": "Defense",
+    "tagline": "",
+    "theme": {
+      "primary": "#b6ff4a",
+      "secondary": "#d6ff3d",
+      "background": "#070e08",
+      "accent": "#d6ff3d",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/seth-lowell/selection-menu.gif",
+      "icon": "/agents/seth-lowell/icon.png",
+      "introduction": "/agents/seth-lowell/cover.png",
+      "birthday": "/agents/seth-lowell/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-09-04"
+  },
+  {
+    "slug": "sigrid-de-lazur",
+    "codename": "Sigrid",
+    "fullName": "Sigrid de L'Azur",
+    "number": "42",
+    "faction": "Airspace Patrol Department",
+    "rank": "S",
+    "attribute": "Ice",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#7ec8ff",
+      "secondary": "#b8e0ff",
+      "background": "#061018",
+      "accent": "#b8e0ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "icon": "/agents/sigrid-de-lazur/icon.png",
+      "introduction": "/agents/sigrid-de-lazur/cover.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2026-08-19"
+  },
+  {
+    "slug": "soldier-0-anby",
+    "codename": "Soldier 0 - Anby",
+    "fullName": "Soldier 0 - Anby",
+    "number": "43",
+    "faction": "Defense Force - Silver Squad",
+    "rank": "S",
+    "attribute": "Electric",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#b6ff4a",
+      "secondary": "#d6ff3d",
+      "background": "#070e08",
+      "accent": "#d6ff3d",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/soldier-0-anby/selection-menu.gif",
+      "icon": "/agents/soldier-0-anby/icon.png",
+      "introduction": "/agents/soldier-0-anby/cover.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-03-12"
+  },
+  {
+    "slug": "soldier-11",
+    "codename": "Soldier 11",
+    "fullName": "Soldier 11",
+    "number": "44",
+    "faction": "Obol Squad",
+    "rank": "S",
+    "attribute": "Fire",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b3d",
+      "secondary": "#ffb347",
+      "background": "#140805",
+      "accent": "#ffb347",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/soldier-11/introduction.png",
+      "selectionMenu": "/agents/soldier-11/selection-menu.gif",
+      "icon": "/agents/soldier-11/icon.png",
+      "birthday": "/agents/soldier-11/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "soukaku",
+    "codename": "Soukaku",
+    "fullName": "Soukaku",
+    "number": "45",
+    "faction": "Hollow Special Operations Section 6",
+    "rank": "A",
+    "attribute": "Ice",
+    "specialty": "Support",
+    "tagline": "",
+    "theme": {
+      "primary": "#7ec8ff",
+      "secondary": "#b8e0ff",
+      "background": "#061018",
+      "accent": "#b8e0ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/soukaku/introduction.png",
+      "selectionMenu": "/agents/soukaku/selection-menu.gif",
+      "icon": "/agents/soukaku/icon.png",
+      "birthday": "/agents/soukaku/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "starlight-billy-kid",
+    "codename": "Starlight - Billy",
+    "fullName": "Starlight - Billy Kid",
+    "number": "46",
+    "faction": "Cunning Hares",
+    "rank": "S",
+    "attribute": "Physical",
+    "specialty": "Rupture",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b9d",
+      "secondary": "#ffb020",
+      "background": "#14070c",
+      "accent": "#ffb020",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "icon": "/agents/starlight-billy-kid/icon.png",
+      "introduction": "/agents/starlight-billy-kid/cover.png",
+      "birthday": "/agents/starlight-billy-kid/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2026-05-27"
+  },
+  {
+    "slug": "sunna",
+    "codename": "Sunna",
+    "fullName": "Sunna",
+    "number": "47",
+    "faction": "Angels of Delusion",
+    "rank": "S",
+    "attribute": "Physical",
+    "specialty": "Support",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b9d",
+      "secondary": "#ffb020",
+      "background": "#14070c",
+      "accent": "#ffb020",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "icon": "/agents/sunna/icon.png",
+      "introduction": "/agents/sunna/cover.png",
+      "birthday": "/agents/sunna/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2026-02-06"
+  },
+  {
+    "slug": "trigger",
+    "codename": "Trigger",
+    "fullName": "Trigger",
+    "number": "48",
+    "faction": "Obol Squad",
+    "rank": "S",
+    "attribute": "Electric",
+    "specialty": "Stun",
+    "tagline": "",
+    "theme": {
+      "primary": "#b6ff4a",
+      "secondary": "#d6ff3d",
+      "background": "#070e08",
+      "accent": "#d6ff3d",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/trigger/selection-menu.gif",
+      "icon": "/agents/trigger/icon.png",
+      "introduction": "/agents/trigger/cover.png",
+      "birthday": "/agents/trigger/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-04-02"
+  },
+  {
+    "slug": "tsukishiro-yanagi",
+    "codename": "Yanagi",
+    "fullName": "Tsukishiro Yanagi",
+    "number": "49",
+    "faction": "Hollow Special Operations Section 6",
+    "rank": "S",
+    "attribute": "Electric",
+    "specialty": "Anomaly",
+    "tagline": "",
+    "theme": {
+      "primary": "#b6ff4a",
+      "secondary": "#d6ff3d",
+      "background": "#070e08",
+      "accent": "#d6ff3d",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/tsukishiro-yanagi/selection-menu.gif",
+      "icon": "/agents/tsukishiro-yanagi/icon.png",
+      "introduction": "/agents/tsukishiro-yanagi/cover.png",
+      "birthday": "/agents/tsukishiro-yanagi/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-11-06"
+  },
+  {
+    "slug": "ukinami-yuzuha",
+    "codename": "Yuzuha",
+    "fullName": "Ukinami Yuzuha",
+    "number": "50",
+    "faction": "Spook Shack",
+    "rank": "S",
+    "attribute": "Physical",
+    "specialty": "Support",
+    "tagline": "",
+    "theme": {
+      "primary": "#ff6b9d",
+      "secondary": "#ffb020",
+      "background": "#14070c",
+      "accent": "#ffb020",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/ukinami-yuzuha/selection-menu.gif",
+      "icon": "/agents/ukinami-yuzuha/icon.png",
+      "introduction": "/agents/ukinami-yuzuha/cover.png",
+      "birthday": "/agents/ukinami-yuzuha/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-07-16"
+  },
+  {
+    "slug": "velina-airgid",
+    "codename": "Velina",
+    "fullName": "Velina Airgid",
+    "number": "51",
+    "faction": "External Strategy Department",
+    "rank": "S",
+    "attribute": "Wind",
+    "specialty": "Anomaly",
+    "tagline": "",
+    "theme": {
+      "primary": "#5eead4",
+      "secondary": "#99f6e4",
+      "background": "#061412",
+      "accent": "#99f6e4",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "icon": "/agents/velina-airgid/icon.png",
+      "introduction": "/agents/velina-airgid/cover.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2026-06-17"
+  },
+  {
+    "slug": "vivian-banshee",
+    "codename": "Vivian",
+    "fullName": "Vivian Banshee",
+    "number": "52",
+    "faction": "Mockingbird",
+    "rank": "S",
+    "attribute": "Ether",
+    "specialty": "Anomaly",
+    "tagline": "",
+    "theme": {
+      "primary": "#c084fc",
+      "secondary": "#e9d5ff",
+      "background": "#0c0614",
+      "accent": "#e9d5ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/vivian-banshee/selection-menu.gif",
+      "icon": "/agents/vivian-banshee/icon.png",
+      "introduction": "/agents/vivian-banshee/cover.png",
+      "birthday": "/agents/vivian-banshee/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-04-23"
+  },
+  {
+    "slug": "von-lycaon",
+    "codename": "Lycaon",
+    "fullName": "Von Lycaon",
+    "number": "53",
+    "faction": "Victoria Housekeeping Co.",
+    "rank": "S",
+    "attribute": "Ice",
+    "specialty": "Stun",
+    "tagline": "",
+    "theme": {
+      "primary": "#7ec8ff",
+      "secondary": "#b8e0ff",
+      "background": "#061018",
+      "accent": "#b8e0ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "introduction": "/agents/von-lycaon/introduction.png",
+      "selectionMenu": "/agents/von-lycaon/selection-menu.gif",
+      "icon": "/agents/von-lycaon/icon.png",
+      "birthday": "/agents/von-lycaon/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-07-04"
+  },
+  {
+    "slug": "ye-shunguang",
+    "codename": "Ye Shunguang",
+    "fullName": "Ye Shunguang",
+    "number": "54",
+    "faction": "Yunkui Summit",
+    "rank": "S",
+    "attribute": "Honed Edge",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#fca5a5",
+      "secondary": "#fecaca",
+      "background": "#140808",
+      "accent": "#fecaca",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/ye-shunguang/selection-menu.gif",
+      "icon": "/agents/ye-shunguang/icon.png",
+      "introduction": "/agents/ye-shunguang/cover.png",
+      "birthday": "/agents/ye-shunguang/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-12-30"
+  },
+  {
+    "slug": "yidhari-murphy",
+    "codename": "Yidhari",
+    "fullName": "Yidhari Murphy",
+    "number": "55",
+    "faction": "Spook Shack",
+    "rank": "S",
+    "attribute": "Ice",
+    "specialty": "Rupture",
+    "tagline": "",
+    "theme": {
+      "primary": "#7ec8ff",
+      "secondary": "#b8e0ff",
+      "background": "#061018",
+      "accent": "#b8e0ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/yidhari-murphy/selection-menu.gif",
+      "icon": "/agents/yidhari-murphy/icon.png",
+      "introduction": "/agents/yidhari-murphy/cover.png",
+      "birthday": "/agents/yidhari-murphy/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-11-05"
+  },
+  {
+    "slug": "yixuan",
+    "codename": "Yixuan",
+    "fullName": "Yixuan",
+    "number": "56",
+    "faction": "Yunkui Summit",
+    "rank": "S",
+    "attribute": "Auric Ink",
+    "specialty": "Rupture",
+    "tagline": "",
+    "theme": {
+      "primary": "#fcd34d",
+      "secondary": "#fde68a",
+      "background": "#120e05",
+      "accent": "#fde68a",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/yixuan/selection-menu.gif",
+      "icon": "/agents/yixuan/icon.png",
+      "introduction": "/agents/yixuan/cover.png",
+      "birthday": "/agents/yixuan/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-06-06"
+  },
+  {
+    "slug": "zhao",
+    "codename": "Zhao",
+    "fullName": "Zhao",
+    "number": "57",
+    "faction": "Krampus Compliance Authority",
+    "rank": "S",
+    "attribute": "Ice",
+    "specialty": "Defense",
+    "tagline": "",
+    "theme": {
+      "primary": "#7ec8ff",
+      "secondary": "#b8e0ff",
+      "background": "#061018",
+      "accent": "#b8e0ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/zhao/selection-menu.gif",
+      "icon": "/agents/zhao/icon.png",
+      "introduction": "/agents/zhao/cover.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2025-12-30"
+  },
+  {
+    "slug": "zhu-yuan",
+    "codename": "Zhu Yuan",
+    "fullName": "Zhu Yuan",
+    "number": "58",
+    "faction": "Criminal Investigation Special Response Team",
+    "rank": "S",
+    "attribute": "Ether",
+    "specialty": "Attack",
+    "tagline": "",
+    "theme": {
+      "primary": "#c084fc",
+      "secondary": "#e9d5ff",
+      "background": "#0c0614",
+      "accent": "#e9d5ff",
+      "muted": "#8b9bb0",
+      "particles": "void",
+      "motion": "sharp"
+    },
+    "media": {
+      "selectionMenu": "/agents/zhu-yuan/selection-menu.gif",
+      "icon": "/agents/zhu-yuan/icon.png",
+      "introduction": "/agents/zhu-yuan/cover.png",
+      "birthday": "/agents/zhu-yuan/birthday.png"
+    },
+    "hasDossier": false,
+    "dossierSlug": null,
+    "releaseDate": "2024-07-24"
+  }
+]

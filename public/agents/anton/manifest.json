@@ -1,0 +1,88 @@
+{
+  "character": "Anton Ivanov",
+  "slug": "anton",
+  "wikiMedia": "https://zenless-zone-zero.fandom.com/wiki/Anton_Ivanov/Media",
+  "fetchedAt": "2026-08-21T18:01:44.803Z",
+  "files": [
+    {
+      "local": "portrait.png",
+      "wikiTitle": "File:Agent Anton Ivanov Portrait.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/1/1d/Agent_Anton_Ivanov_Portrait.png/revision/latest?cb=20240707011622",
+      "width": 1201,
+      "height": 2048,
+      "mime": "image/png"
+    },
+    {
+      "local": "icon.png",
+      "wikiTitle": "File:Agent Anton Ivanov Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/1/13/Agent_Anton_Ivanov_Icon.png/revision/latest?cb=20241226184655",
+      "width": 283,
+      "height": 307,
+      "mime": "image/png"
+    },
+    {
+      "local": "circle-icon.png",
+      "wikiTitle": "File:Agent Anton Ivanov Circle Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/a/a2/Agent_Anton_Ivanov_Circle_Icon.png/revision/latest?cb=20250608103000",
+      "width": 142,
+      "height": 142,
+      "mime": "image/png"
+    },
+    {
+      "local": "introduction.png",
+      "wikiTitle": "File:Agent Anton Introduction.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/b/b0/Agent_Anton_Introduction.png/revision/latest?cb=20220902053518",
+      "width": 1440,
+      "height": 1920,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game.png",
+      "wikiTitle": "File:Agent Anton Ivanov In-Game.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e5/Agent_Anton_Ivanov_In-Game.png/revision/latest?cb=20250427190944",
+      "width": 357,
+      "height": 634,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game-city.png",
+      "wikiTitle": "File:Agent Anton Ivanov In-Game City.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/4/49/Agent_Anton_Ivanov_In-Game_City.png/revision/latest?cb=20251230152436",
+      "width": 604,
+      "height": 1074,
+      "mime": "image/png"
+    },
+    {
+      "local": "hoyolab-announcement.png",
+      "wikiTitle": "File:Agent Anton HoYoLAB Announcement.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e3/Agent_Anton_HoYoLAB_Announcement.png/revision/latest?cb=20220902053529",
+      "width": 1280,
+      "height": 720,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2026.png",
+      "wikiTitle": "File:Anton Ivanov Birthday 2026 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/df/Anton_Ivanov_Birthday_2026_Artwork.png/revision/latest?cb=20260502051413",
+      "width": 2286,
+      "height": 3536,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2025.png",
+      "wikiTitle": "File:Anton Ivanov Birthday 2025 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e4/Anton_Ivanov_Birthday_2025_Artwork.png/revision/latest?cb=20250502064727",
+      "width": 1440,
+      "height": 1920,
+      "mime": "image/png"
+    },
+    {
+      "local": "ridu-closeup.png",
+      "wikiTitle": "File:Ridu Close-Ups Anton Ivanov.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/b/bd/Ridu_Close-Ups_Anton_Ivanov.png/revision/latest?cb=20240824155719",
+      "width": 1778,
+      "height": 1000,
+      "mime": "image/png"
+    }
+  ]
+}

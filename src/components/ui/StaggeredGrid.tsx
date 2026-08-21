@@ -68,12 +68,19 @@ export function StaggeredGrid({
   useGSAP(
     () => {
       const root = ref.current;
-      if (!root || reducedMotion) return;
+      if (!root) return;
 
       const nodes = gsap.utils.toArray<HTMLElement>(
         root.querySelectorAll(":scope > .staggered-grid-item"),
       );
       if (!nodes.length) return;
+
+      // If motion is reduced (or flipped on after hydration), never leave cards
+      // stuck at autoAlpha:0 — that blocks clicks entirely.
+      if (reducedMotion) {
+        gsap.set(nodes, { yPercent: 0, autoAlpha: 1, clearProps: "transform" });
+        return;
+      }
 
       const cols: HTMLElement[][] = Array.from({ length: columns }, () => []);
       nodes.forEach((node, i) => {

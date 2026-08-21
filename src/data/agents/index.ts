@@ -1,10 +1,25 @@
 import type { Agent } from "@/types/agent";
 import { anby } from "./anby";
+import { anton } from "./anton";
+import { ben } from "./ben";
+import { billy } from "./billy";
+import { corin } from "./corin";
 import { ellen } from "./ellen";
+import { grace } from "./grace";
 import { jane } from "./jane";
 import { miyabi } from "./miyabi";
 
-export const agents: Agent[] = [anby, miyabi, jane, ellen];
+export const agents: Agent[] = [
+  anby,
+  anton,
+  ben,
+  billy,
+  corin,
+  ellen,
+  grace,
+  miyabi,
+  jane,
+];
 
 export function getAgentBySlug(slug: string): Agent | undefined {
   return agents.find((agent) => agent.slug === slug);

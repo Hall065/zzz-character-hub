@@ -1,0 +1,80 @@
+{
+  "character": "Billy Kid",
+  "slug": "billy",
+  "wikiMedia": "https://zenless-zone-zero.fandom.com/wiki/Billy_Kid/Media",
+  "fetchedAt": "2026-08-21T18:24:00.477Z",
+  "files": [
+    {
+      "local": "portrait.png",
+      "wikiTitle": "File:Agent Billy Kid Portrait.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/dc/Agent_Billy_Kid_Portrait.png/revision/latest?cb=20240707002211",
+      "width": 1516,
+      "height": 2424,
+      "mime": "image/png"
+    },
+    {
+      "local": "icon.png",
+      "wikiTitle": "File:Agent Billy Kid Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/99/Agent_Billy_Kid_Icon.png/revision/latest?cb=20251124030357",
+      "width": 283,
+      "height": 307,
+      "mime": "image/png"
+    },
+    {
+      "local": "circle-icon.png",
+      "wikiTitle": "File:Agent Billy Kid Circle Icon.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/fa/Agent_Billy_Kid_Circle_Icon.png/revision/latest?cb=20250608102544",
+      "width": 142,
+      "height": 142,
+      "mime": "image/png"
+    },
+    {
+      "local": "introduction.png",
+      "wikiTitle": "File:Agent Billy Kid Introduction.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/de/Agent_Billy_Kid_Introduction.png/revision/latest?cb=20220527050536",
+      "width": 1440,
+      "height": 1920,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game.png",
+      "wikiTitle": "File:Agent Billy Kid In-Game.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/0/04/Agent_Billy_Kid_In-Game.png/revision/latest?cb=20250427185434",
+      "width": 596,
+      "height": 1058,
+      "mime": "image/png"
+    },
+    {
+      "local": "in-game-city.png",
+      "wikiTitle": "File:Agent Billy Kid In-Game City.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/4/4a/Agent_Billy_Kid_In-Game_City.png/revision/latest?cb=20251230152241",
+      "width": 604,
+      "height": 1074,
+      "mime": "image/png"
+    },
+    {
+      "local": "hoyolab-announcement.png",
+      "wikiTitle": "File:Agent Billy Kid HoYoLAB Announcement.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/a/a8/Agent_Billy_Kid_HoYoLAB_Announcement.png/revision/latest?cb=20220727103137",
+      "width": 1280,
+      "height": 720,
+      "mime": "image/png"
+    },
+    {
+      "local": "birthday-2025.png",
+      "wikiTitle": "File:Billy Kid Birthday 2025 Artwork.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/f7/Billy_Kid_Birthday_2025_Artwork.png/revision/latest?cb=20251125051343",
+      "width": 1232,
+      "height": 1643,
+      "mime": "image/png"
+    },
+    {
+      "local": "ridu-closeup.png",
+      "wikiTitle": "File:Ridu Close-Ups Nicole Demara.png",
+      "url": "https://static.wikia.nocookie.net/zenless-zone-zero/images/2/24/Ridu_Close-Ups_Nicole_Demara.png/revision/latest?cb=20240811063620",
+      "width": 1778,
+      "height": 1000,
+      "mime": "image/png"
+    }
+  ]
+}
